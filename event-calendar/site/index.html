@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>High-tier events</title>
-<meta name="claude:search" content="A calendar of high-tier art fairs around the world, starting with the Art Basel fairs. One view is a world map where you pick a country and a month to see each day's events with venue, address and opening hours; the other is a year calendar with a timeline of every fair. Like an event finder or a travel planner for the art world.">
+<meta name="claude:search" content="A calendar of high-tier art fairs around the world, starting with the Art Basel fairs. One view is a world map: click a country to zoom into it, then pick a month to see each day's events with venue, address and opening hours; the other is a year calendar with a timeline of every fair. Like an event finder or a travel planner for the art world.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -31,23 +31,24 @@ nav a{color:inherit;text-decoration:none;padding:10px 18px;border-radius:999px;f
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 .view[hidden]{display:none}
 /* map view */
-#map-view .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;min-height:calc(100vh - 72px)}
+.mv{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100vh - 72px)}[data-mode=country] .mv{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.side[hidden]{display:none}
 .stage{background:var(--sea);position:sticky;top:0;height:calc(100vh - 72px);align-self:start;padding:20px 0 12px;display:flex;flex-direction:column}
-.stage h2{font-size:clamp(32px,4vw,50px);font-weight:800;padding:0 24px}
-.stage p.sub{color:var(--mute);margin:8px 24px 0;max-width:60ch}
+.stage .head{display:flex;gap:16px;align-items:flex-start;padding:0 24px}
+.stage h2{font-size:clamp(32px,4vw,50px);font-weight:800}
+.stage p.sub{color:var(--mute);margin:8px 0 0;max-width:60ch}
+#back{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;margin-top:4px}
+#back[hidden]{display:none}
+#worldmap .sea{fill:transparent}
 #worldmap{width:100%;flex:1;min-height:300px;display:block;margin-top:8px;touch-action:manipulation}
-#worldmap .c{fill:var(--land);stroke:var(--sea);stroke-width:.6;cursor:pointer;transition:fill .15s}
+#worldmap .c{fill:var(--land);stroke:var(--sea);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s,opacity .3s}
+[data-mode=country] #worldmap .c:not(.sel){fill:var(--land);opacity:.6}
 #worldmap .c.has{fill:var(--has)}
-#worldmap .c.now{fill:var(--on)}
-#worldmap .c.sel{fill:var(--blue)}
+#worldmap .c.sel{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5;opacity:1}
 #worldmap .c:hover{fill:color-mix(in srgb,var(--blue) 55%,var(--land))}
-#worldmap .pin{cursor:pointer}
 #worldmap .pin circle.r{fill:var(--blue);stroke:var(--sea);stroke-width:2}
 #worldmap .pin circle.h{fill:none;stroke:var(--blue);stroke-width:1.5;opacity:.45}
 #worldmap .pin.off circle.r{fill:var(--has)}#worldmap .pin.off circle.h{stroke:var(--has)}
-#worldmap .pin text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
-.legend{display:flex;gap:18px;flex-wrap:wrap;padding:0 24px;font-size:13px;color:var(--mute)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+#worldmap .pin text{font:700 15px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:6px;font-size:13px;font-weight:600;opacity:0;transition:opacity .1s;white-space:nowrap}
 .side{padding:22px 24px 40px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
 label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
@@ -107,7 +108,7 @@ select{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:10
 #detail .day{border:0;padding:0}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding-block:22px}
 footer p{margin:4px 0;max-width:90ch}
-@media(max-width:900px){#map-view .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.side{border-left:0;border-top:1px solid var(--line)}#worldmap{min-height:240px;flex:none;aspect-ratio:1.7}.stage{position:relative;height:auto}}
+@media(max-width:900px){[data-mode] .mv{grid-template-columns:minmax(0,1fr);min-height:0}.side{border-left:0;border-top:1px solid var(--line)}#worldmap{min-height:240px;flex:none;aspect-ratio:1.7}.stage{position:relative;height:auto}}
 @media(max-width:520px){header h1 span{display:none}.months{grid-template-columns:repeat(3,minmax(0,1fr))}.tl .row button span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -119,16 +120,14 @@ footer p{margin:4px 0;max-width:90ch}
 </div></header>
 
 <main>
-<section id="map-view" class="view band" style="padding:0">
- <div class="wrap">
+<section id="map-view" class="view" data-mode="world">
+ <div class="wrap mv">
   <div class="stage">
-   <h2 id="map-title">Where the art world is</h2>
-   <p class="sub">Click a country or a city pin, then pick a month. Pins mark every fair in the calendar.</p>
-   <svg id="worldmap" role="img" aria-label="World map of event locations"></svg>
-   <div class="legend"><span><i style="background:var(--blue)"></i>Selected</span><span><i style="background:var(--on)"></i>Event this month</span><span><i style="background:var(--has)"></i>Events other months</span></div>
+   <div class="head"><button id="back" hidden aria-label="Back to the world map">← World</button><div><h2 id="map-title">Pick a country</h2><p class="sub" id="map-sub">Shaded countries host a fair. Click one to zoom in.</p></div></div>
+   <svg id="worldmap" role="img" aria-label="World map"></svg>
    <div id="tip"></div>
   </div>
-  <aside class="side">
+  <aside class="side" id="side" hidden>
    <div><label class="f" for="country">Country</label><select id="country"></select></div>
    <div>
     <div class="yearbar"><button id="yprev" aria-label="Previous year">‹</button><b id="year"></b><button id="ynext" aria-label="Next year">›</button></div>
@@ -152,7 +151,7 @@ footer p{margin:4px 0;max-width:90ch}
 
 <footer class="band"><div class="wrap">
  <p><span class="st unconfirmed">From press or a listing, not yet confirmed by the organiser</span> · <span class="st estimated">Estimated from last year's pattern</span></p>
- <p>All times are local to the venue. Dates checked December 2026; confirm on the organiser's site before you travel. Map data: Natural Earth via world-atlas.</p>
+ <p>All times are local to the venue. Dates checked December 2026; confirm on the organiser's site before you travel. Map data: Natural Earth via world-atlas (1:50m).</p>
 </div></footer>
 
 <script src="lib/d3.min.js"></script>
@@ -170,9 +169,9 @@ const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 let fairs=[],days=[],world=null;
-const st={country:store.get('hte.country')||'all',year:0,month:0,calYear:0,selDay:null};
+const st={cid:null,year:0,month:0,calYear:0,selDay:null};
 
-Promise.all([fetch('data/events.json').then(r=>r.json()),fetch('data/countries-110m.json').then(r=>r.json())]).then(([ev,w])=>{
+Promise.all([fetch('data/events.json').then(r=>r.json()),fetch('data/countries-50m.json').then(r=>r.json())]).then(([ev,w])=>{
  fairs=ev;world=w;
  days=fairs.flatMap(f=>f.days.map(d=>({...d,f,dt:pd(d.date)}))).sort((a,b)=>a.dt-b.dt);
  const next=days.find(d=>d.dt>=today)||days[days.length-1];
@@ -186,7 +185,7 @@ Promise.all([fetch('data/events.json').then(r=>r.json()),fetch('data/countries-1
 function route(){
  const cal=location.hash==='#calendar';
  $('#map-view').hidden=cal;$('#cal-view').hidden=!cal;
- if(!cal){$('#tab-map').setAttribute('aria-current','page');$('#tab-cal').removeAttribute('aria-current');renderSide();drawMap()}
+ if(!cal){$('#tab-map').setAttribute('aria-current','page');$('#tab-cal').removeAttribute('aria-current');renderSide();drawMap();if(st.cid)zoomTo(targetFor(st.cid),false)}
  else{$('#tab-cal').setAttribute('aria-current','page');$('#tab-map').removeAttribute('aria-current');renderCal()}
 }
 
@@ -204,79 +203,121 @@ function dayHTML(list,seen){
 const groupByDate=list=>{const m=new Map();for(const d of list){if(!m.has(d.date))m.set(d.date,[]);m.get(d.date).push(d)}return[...m.values()]};
 
 /* ---------- map view ---------- */
-const countryNames=()=>[...new Set(fairs.map(f=>f.country))].sort();
+const hosts=()=>{const m=new Map();for(const f of fairs)if(!m.has(f.mapId))m.set(f.mapId,f.country);return m};
+const alias=()=>new Map(fairs.filter(f=>f.alsoIn).map(f=>[f.alsoIn,f.mapId]));
 function buildCountry(){
  const sel=$('#country');
- const names=countryNames();
- if(st.country!=='all'&&!names.includes(st.country))st.country='all';
- sel.innerHTML=`<option value="all">All countries</option>`+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
- sel.value=st.country;
- sel.addEventListener('change',()=>setCountry(sel.value));
- $('#yprev').addEventListener('click',()=>{st.year--;saveYM();renderSide();drawMap()});
- $('#ynext').addEventListener('click',()=>{st.year++;saveYM();renderSide();drawMap()});
+ sel.innerHTML=`<option value="">Pick a country…</option>`+[...hosts()].sort((a,b)=>a[1].localeCompare(b[1])).map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join('');
+ sel.addEventListener('change',()=>sel.value?openCountry(sel.value):closeCountry());
+ $('#yprev').addEventListener('click',()=>{st.year--;saveYM();renderSide()});
+ $('#ynext').addEventListener('click',()=>{st.year++;saveYM();renderSide()});
+ $('#back').addEventListener('click',closeCountry);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.cid&&!$('#map-view').hidden)closeCountry()});
 }
-function setCountry(c){st.country=c;$('#country').value=c;store.set('hte.country',c);renderSide();drawMap()}
 const saveYM=()=>store.set('hte.ym',`${st.year}-${st.month}`);
-const inCountry=d=>st.country==='all'||d.f.country===st.country;
+const inCountry=d=>d.f.mapId===st.cid;
 const inMonth=(d,y,m)=>d.dt.getFullYear()===y&&d.dt.getMonth()===m;
+const featName=id=>{const f=feats.find(x=>String(x.id)===id);return f?f.properties.name:''};
+const cname=id=>hosts().get(id)||featName(id);
+
+function openCountry(id){
+ st.cid=id;$('#country').value=hosts().has(id)?id:'';
+ const mine=days.filter(inCountry);
+ if(mine.length&&!mine.some(d=>inMonth(d,st.year,st.month))){const n=mine.find(d=>d.dt>=today)||mine[mine.length-1];st.year=n.dt.getFullYear();st.month=n.dt.getMonth()}
+ setMode();renderSide();zoomTo(targetFor(id),true);
+}
+function closeCountry(){st.cid=null;$('#country').value='';setMode();zoomTo({x:0,y:0,k:1},true)}
+function setMode(){
+ const c=!!st.cid;
+ $('#map-view').dataset.mode=c?'country':'world';
+ $('#side').hidden=!c;$('#back').hidden=!c;
+ $('#map-title').textContent=c?cname(st.cid):'Pick a country';
+ $('#map-sub').textContent=c?(hosts().has(st.cid)?'Choose a month to see what is on, day by day.':'No fairs listed here yet.'):'Shaded countries host a fair. Click one to zoom in.';
+ drawMap();
+}
 
 function renderSide(){
+ if(!st.cid)return;
+ const name=cname(st.cid);
  $('#year').textContent=st.year;
  $('#months').innerHTML=MON.map((m,i)=>{
   const has=days.some(d=>inCountry(d)&&inMonth(d,st.year,i));
   return `<button data-m="${i}" class="${has?'has':''}" aria-pressed="${i===st.month}">${m}</button>`}).join('');
- $('#months').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.month=+b.dataset.m;saveYM();renderSide();drawMap()}));
+ $('#months').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.month=+b.dataset.m;saveYM();renderSide();drawPins()}));
  const list=days.filter(d=>inCountry(d)&&inMonth(d,st.year,st.month));
- const where=st.country==='all'?'Worldwide':st.country;
- $('#map-title').textContent=`${where}, ${MONL[st.month]} ${st.year}`;
- let html=`<h3>${list.length?esc(`${new Set(list.map(d=>d.f.id)).size} ${new Set(list.map(d=>d.f.id)).size>1?'fairs':'fair'}`):'Nothing on'}</h3>`;
+ let html=`<h3>${esc(MONL[st.month])} ${st.year}</h3>`;
  if(list.length){
-  const g=groupByDate(list),seen=new Set();
-  html+=`<p class="count">${g.length} event days in ${esc(where==='Worldwide'?'the world':where)} this month</p>`+g.map(x=>dayHTML(x,seen)).join('');
- }else{
-  const after=new Date(st.year,st.month+1,1);
-  const nx=days.find(d=>inCountry(d)&&d.dt>=after)||days.find(d=>inCountry(d));
-  html+=`<div class="empty">No events ${st.country==='all'?'anywhere':'in '+esc(st.country)} in ${MONL[st.month]} ${st.year}.`+
-   (nx?`<br><button id="jump">Next: ${esc(nx.f.city)}, ${nx.dt.getDate()} ${MON[nx.dt.getMonth()]} ${nx.dt.getFullYear()}</button>`:'')+`</div>`;
-  $('#results').innerHTML=html;
-  if(nx)$('#jump').addEventListener('click',()=>{st.year=nx.dt.getFullYear();st.month=nx.dt.getMonth();saveYM();renderSide();drawMap()});
-  return;
+  const g=groupByDate(list),seen=new Set(),n=new Set(list.map(d=>d.f.id)).size;
+  html+=`<p class="count">${n} ${n>1?'fairs':'fair'}, ${g.length} event days</p>`+g.map(x=>dayHTML(x,seen)).join('');
+  $('#results').innerHTML=html;return;
  }
+ const after=new Date(st.year,st.month+1,1);
+ const nx=days.find(d=>inCountry(d)&&d.dt>=after)||days.find(inCountry);
+ html+=`<div class="empty">${hosts().has(st.cid)?`Nothing on in ${esc(name)} this month.`:`No fairs in ${esc(name)} in the calendar yet.`}`+
+  (nx?`<br><button id="jump">Next: ${esc(nx.f.city)}, ${nx.dt.getDate()} ${MON[nx.dt.getMonth()]} ${nx.dt.getFullYear()}</button>`:'')+`</div>`;
  $('#results').innerHTML=html;
+ if(nx)$('#jump').addEventListener('click',()=>{st.year=nx.dt.getFullYear();st.month=nx.dt.getMonth();saveYM();renderSide();drawPins()});
 }
 
-let proj,path,feats,svg,gC,gP;
+let proj,path,feats,svg,gZ,gC,gP,cur={x:0,y:0,k:1};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function initMap(){
  feats=topojson.feature(world,world.objects.countries).features.filter(f=>f.properties.name!=='Antarctica');
- svg=d3.select('#worldmap');gC=svg.append('g');gP=svg.append('g');
+ svg=d3.select('#worldmap');
+ svg.append('rect').attr('class','sea').attr('width','100%').attr('height','100%').on('click',()=>{if(st.cid)closeCountry()});
+ gZ=svg.append('g');gC=gZ.append('g');gP=svg.append('g');
  const tip=$('#tip');
  gC.selectAll('path').data(feats).join('path').attr('class','c')
-  .on('mousemove',(e,f)=>{const r=$('.stage').getBoundingClientRect();tip.textContent=nameFor(f);tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top-30)+'px';tip.style.opacity=1})
+  .on('mousemove',(e,f)=>{const r=$('.stage').getBoundingClientRect();tip.textContent=cname(String(f.id))+(alias().has(String(f.id))?` · ${cname(alias().get(String(f.id)))}`:'');tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top-30)+'px';tip.style.opacity=1})
   .on('mouseleave',()=>tip.style.opacity=0)
-  .on('click',(e,f)=>{const n=nameFor(f);if(countryNames().includes(n))setCountry(st.country===n?'all':n);else setCountry('all')})
-  .append('title').text(f=>nameFor(f));
- const ro=new ResizeObserver(drawMap);ro.observe($('#worldmap'));
+  .on('click',(e,f)=>{tip.style.opacity=0;let id=String(f.id);id=alias().get(id)||id;if(id===st.cid)return;openCountry(id)});
+ const ro=new ResizeObserver(()=>{drawMap();if(st.cid)zoomTo(targetFor(st.cid),false)});ro.observe($('#worldmap'));
+ setMode();
 }
-function nameFor(f){const fr=fairs.find(x=>x.mapId===String(f.id));return fr?fr.country:f.properties.name}
 function drawMap(){
  if(!svg||$('#map-view').hidden)return;
  const el=$('#worldmap'),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
  svg.attr('viewBox',`0 0 ${w} ${h}`);
  proj=d3.geoNaturalEarth1().fitExtent([[8,8],[w-8,h-8]],{type:'FeatureCollection',features:feats});
  path=d3.geoPath(proj);
- const anyIds=new Set(fairs.map(f=>f.mapId));
- const nowIds=new Set(days.filter(d=>inMonth(d,st.year,st.month)).map(d=>d.f.mapId));
- const selIds=new Set(fairs.filter(f=>f.country===st.country).map(f=>f.mapId));
- gC.selectAll('path').attr('d',path).attr('class',f=>{const id=String(f.id);return 'c'+(anyIds.has(id)?' has':'')+(nowIds.has(id)?' now':'')+(selIds.has(id)?' sel':'')});
- const cities=[...new Map(fairs.map(f=>[f.city,f])).values()];
- const on=new Set(days.filter(d=>inMonth(d,st.year,st.month)).map(d=>d.f.city));
- const g=gP.selectAll('g.pin').data(cities,f=>f.city).join(en=>{const p=en.append('g').attr('class','pin').attr('tabindex',0).attr('role','button');
-   p.append('circle').attr('class','h').attr('r',11);p.append('circle').attr('class','r').attr('r',5.5);p.append('text');
-   p.on('click',(e,f)=>setCountry(f.country)).on('keydown',(e,f)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setCountry(f.country)}});return p});
- g.attr('transform',f=>`translate(${proj(f.coords)})`).classed('off',f=>!on.has(f.city)).attr('aria-label',f=>`${f.city}, ${f.country}`);
- const left=new Set(['Miami Beach','Hong Kong']),below=new Set(['Paris']);
- g.select('text').text(f=>f.city).attr('x',f=>left.has(f.city)?-14:14).attr('y',f=>below.has(f.city)?-10:5).attr('text-anchor',f=>left.has(f.city)?'end':'start');
+ const hs=hosts();
+ gC.selectAll('path').attr('d',path).attr('class',f=>{const id=String(f.id);return 'c'+(hs.has(id)||alias().has(id)?' has':'')+(id===st.cid?' sel':'')});
+ drawPins();
 }
+/* the box to zoom to: a fair's focus area, else the country's largest piece of land */
+function targetFor(id){
+ const el=$('#worldmap'),w=el.clientWidth,h=el.clientHeight;
+ const fr=fairs.find(f=>f.mapId===id&&f.focus);
+ let b;
+ if(fr){const[a,c]=fr.focus;const p1=proj([a[0],c[1]]),p2=proj([c[0],a[1]]);b=[p1,p2]}
+ else{
+  const f=feats.find(x=>String(x.id)===id);
+  const polys=f.geometry.type==='MultiPolygon'?f.geometry.coordinates.map(c=>({type:'Polygon',coordinates:c})):[f.geometry];
+  const big=polys.map(g=>({g,a:path.area(g)})).sort((p,q)=>q.a-p.a)[0].g;
+  b=path.bounds(big);
+ }
+ const bw=b[1][0]-b[0][0],bh=b[1][1]-b[0][1];
+ const k=Math.min(30,0.8/Math.max(bw/w,bh/h));
+ const cx=(b[0][0]+b[1][0])/2,cy=(b[0][1]+b[1][1])/2;
+ return{k,x:w/2-k*cx,y:h/2-k*cy};
+}
+function apply(){gZ.attr('transform',`translate(${cur.x},${cur.y}) scale(${cur.k})`);placePins()}
+function zoomTo(t,anim){
+ if(!svg)return;
+ if(!anim||reduce){cur=t;apply();return}
+ const i=d3.interpolate([cur.x,cur.y,cur.k],[t.x,t.y,t.k]);
+ svg.transition().duration(800).ease(d3.easeCubicInOut).tween('zoom',()=>u=>{const[x,y,k]=i(u);cur={x,y,k};apply()});
+}
+function drawPins(){
+ if(!proj)return;
+ const cities=st.cid?[...new Map(fairs.filter(f=>f.mapId===st.cid).map(f=>[f.city,f])).values()]:[];
+ const on=new Set(days.filter(d=>inMonth(d,st.year,st.month)).map(d=>d.f.city));
+ const g=gP.selectAll('g.pin').data(cities,f=>f.city).join(en=>{const p=en.append('g').attr('class','pin');
+   p.append('circle').attr('class','h').attr('r',13);p.append('circle').attr('class','r').attr('r',6.5);p.append('text').attr('x',18).attr('y',5);return p});
+ g.classed('off',f=>!on.has(f.city)).select('text').text(f=>f.city);
+ placePins();
+}
+function placePins(){gP.selectAll('g.pin').attr('transform',f=>{const[px,py]=proj(f.coords);return `translate(${cur.x+cur.k*px},${cur.y+cur.k*py})`})}
 
 /* ---------- calendar view ---------- */
 function renderCal(){
