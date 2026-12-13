@@ -1,0 +1,77 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//High-tier events//Art Basel//EN
+X-WR-CALNAME:High-Tier Events — Art Basel
+BEGIN:VEVENT
+UID:artbasel-20270126-0@hightier
+DTSTAMP:20261213T213212Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270128
+SUMMARY:Art Basel Qatar — VIP preview (invite only)
+LOCATION:M7 & Doha Design District\, Msheireb Downtown Doha\, Doha\, Qatar
+DESCRIPTION:Invitation-only preview days\, Jan 26–27. Check artbasel.com before travel.
+END:VEVENT
+BEGIN:VEVENT
+UID:artbasel-20270128-1@hightier
+DTSTAMP:20261213T213212Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270131
+SUMMARY:Art Basel Qatar — public days
+LOCATION:M7 & Doha Design District\, Msheireb Downtown Doha\, Doha\, Qatar
+DESCRIPTION:Jan 28–30\, about 1pm–9pm (Doha time\, from a ticketing site\, not confirmed). Also at Barahat Msheireb (talks and a site project). Tickets from QAR 200. Check artbasel.com before travel.
+END:VEVENT
+BEGIN:VEVENT
+UID:artbasel-20270323-2@hightier
+DTSTAMP:20261213T213212Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270325
+SUMMARY:Art Basel Hong Kong — VIP preview (invite only)
+LOCATION:Hong Kong Convention and Exhibition Centre\, 1 Harbour Road\, Wan Chai\, Hong Kong
+DESCRIPTION:Invitation-only preview days\, Mar 23–24. Vernissage Mar 24\, 4pm–8pm. Check artbasel.com before travel.
+END:VEVENT
+BEGIN:VEVENT
+UID:artbasel-20270325-3@hightier
+DTSTAMP:20261213T213212Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270328
+SUMMARY:Art Basel Hong Kong — public days
+LOCATION:Hong Kong Convention and Exhibition Centre\, 1 Harbour Road\, Wan Chai\, Hong Kong
+DESCRIPTION:Mar 25–26: 2pm–8pm. Mar 27: 12pm–6pm. Last entry 30 min before closing. Check artbasel.com before travel.
+END:VEVENT
+BEGIN:VEVENT
+UID:artbasel-20270615-4@hightier
+DTSTAMP:20261213T213212Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270617
+SUMMARY:Art Basel (Basel) — VIP preview (invite only)
+LOCATION:Messe Basel\, Hall 1/2\, Messeplatz\, 4058 Basel\, Switzerland
+DESCRIPTION:Invitation-only preview days\, Jun 15–16. Check artbasel.com before travel.
+END:VEVENT
+BEGIN:VEVENT
+UID:artbasel-20270617-5@hightier
+DTSTAMP:20261213T213212Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270621
+SUMMARY:Art Basel (Basel) — public days
+LOCATION:Messe Basel\, Hall 1/2\, Messeplatz\, 4058 Basel\, Switzerland
+DESCRIPTION:Jun 17–20\, 11am–7pm daily. Check artbasel.com before travel.
+END:VEVENT
+BEGIN:VEVENT
+UID:artbasel-20271022-6@hightier
+DTSTAMP:20261213T213212Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271025
+SUMMARY:Art Basel Paris — public days (dates not final)
+LOCATION:Grand Palais\, 17 Avenue Winston Churchill\, 75008 Paris\, France
+DESCRIPTION:Oct 22–24 per Art Basel's site header\, not formally announced. Hours expected about 11am–7pm (2026 pattern). Preview days usually the 2 days before. Check artbasel.com before travel.
+END:VEVENT
+BEGIN:VEVENT
+UID:artbasel-20271203-7@hightier
+DTSTAMP:20261213T213212Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271206
+SUMMARY:Art Basel Miami Beach — public days
+LOCATION:Miami Beach Convention Center\, 1901 Convention Center Drive\, Miami Beach\, FL 33139\, USA
+DESCRIPTION:Dec 3–5 per the official site. Hours expected 11am–6pm (2026 pattern). VIP preview usually the 2 days before (about Dec 1–2). Check artbasel.com before travel.
+END:VEVENT
+END:VCALENDAR
