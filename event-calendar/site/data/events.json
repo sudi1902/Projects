@@ -1,0 +1,45 @@
+[
+{"id":"ab-miami-2026","name":"Art Basel Miami Beach","series":"Art Basel","city":"Miami Beach","country":"United States","mapId":"840","coords":[-80.134,25.795],"tz":"Miami time (EST)","venue":"Miami Beach Convention Center","address":"1901 Convention Center Drive, Miami Beach, FL 33139, USA","url":"https://www.artbasel.com/miami-beach",
+ "days":[
+  {"date":"2026-12-02","type":"preview","hours":"Invite only","status":"confirmed"},
+  {"date":"2026-12-03","type":"preview","hours":"Invite only; vernissage in the evening","status":"confirmed"},
+  {"date":"2026-12-04","type":"public","hours":"11am – 6pm","status":"confirmed"},
+  {"date":"2026-12-05","type":"public","hours":"11am – 6pm","status":"confirmed"},
+  {"date":"2026-12-06","type":"public","hours":"11am – 6pm","status":"confirmed"}]},
+{"id":"ab-qatar-2027","name":"Art Basel Qatar","series":"Art Basel","city":"Doha","country":"Qatar","mapId":"634","coords":[51.531,25.286],"tz":"Doha time (GMT+3)","venue":"M7 & Doha Design District, Msheireb Downtown Doha","address":"Doha, Qatar; talks and a site project at Barahat Msheireb","url":"https://www.artbasel.com/qatar",
+ "days":[
+  {"date":"2027-01-26","type":"preview","hours":"Invite only","status":"confirmed"},
+  {"date":"2027-01-27","type":"preview","hours":"Invite only","status":"confirmed"},
+  {"date":"2027-01-28","type":"public","hours":"1pm – 9pm","status":"unconfirmed"},
+  {"date":"2027-01-29","type":"public","hours":"1pm – 9pm","status":"unconfirmed"},
+  {"date":"2027-01-30","type":"public","hours":"1pm – 9pm","status":"unconfirmed"}]},
+{"id":"ab-hongkong-2027","name":"Art Basel Hong Kong","series":"Art Basel","city":"Hong Kong","country":"Hong Kong","mapId":"156","coords":[114.173,22.283],"tz":"Hong Kong time (GMT+8)","venue":"Hong Kong Convention and Exhibition Centre","address":"1 Harbour Road, Wan Chai, Hong Kong","url":"https://www.artbasel.com/hong-kong",
+ "days":[
+  {"date":"2027-03-23","type":"preview","hours":"Invite only","status":"confirmed"},
+  {"date":"2027-03-24","type":"preview","hours":"Invite only; vernissage 4pm – 8pm","status":"unconfirmed"},
+  {"date":"2027-03-25","type":"public","hours":"2pm – 8pm, last entry 7:30pm","status":"unconfirmed"},
+  {"date":"2027-03-26","type":"public","hours":"2pm – 8pm, last entry 7:30pm","status":"unconfirmed"},
+  {"date":"2027-03-27","type":"public","hours":"12pm – 6pm, last entry 5:30pm","status":"unconfirmed"}]},
+{"id":"ab-basel-2027","name":"Art Basel","series":"Art Basel","city":"Basel","country":"Switzerland","mapId":"756","coords":[7.600,47.563],"tz":"Basel time (CEST)","venue":"Messe Basel, Hall 1/2","address":"Messeplatz, 4058 Basel, Switzerland","url":"https://www.artbasel.com/basel",
+ "days":[
+  {"date":"2027-06-15","type":"preview","hours":"Invite only","status":"confirmed"},
+  {"date":"2027-06-16","type":"preview","hours":"Invite only","status":"confirmed"},
+  {"date":"2027-06-17","type":"public","hours":"11am – 7pm","status":"unconfirmed"},
+  {"date":"2027-06-18","type":"public","hours":"11am – 7pm","status":"unconfirmed"},
+  {"date":"2027-06-19","type":"public","hours":"11am – 7pm","status":"unconfirmed"},
+  {"date":"2027-06-20","type":"public","hours":"11am – 7pm","status":"unconfirmed"}]},
+{"id":"ab-paris-2027","name":"Art Basel Paris","series":"Art Basel","city":"Paris","country":"France","mapId":"250","coords":[2.312,48.866],"tz":"Paris time (CEST)","venue":"Grand Palais","address":"17 Avenue Winston Churchill, 75008 Paris, France","url":"https://www.artbasel.com/paris",
+ "days":[
+  {"date":"2027-10-20","type":"preview","hours":"Invite only","status":"estimated"},
+  {"date":"2027-10-21","type":"preview","hours":"Invite only","status":"estimated"},
+  {"date":"2027-10-22","type":"public","hours":"11am – 7pm","status":"unconfirmed"},
+  {"date":"2027-10-23","type":"public","hours":"11am – 7pm","status":"unconfirmed"},
+  {"date":"2027-10-24","type":"public","hours":"11am – 7pm","status":"unconfirmed"}]},
+{"id":"ab-miami-2027","name":"Art Basel Miami Beach","series":"Art Basel","city":"Miami Beach","country":"United States","mapId":"840","coords":[-80.134,25.795],"tz":"Miami time (EST)","venue":"Miami Beach Convention Center","address":"1901 Convention Center Drive, Miami Beach, FL 33139, USA","url":"https://www.artbasel.com/miami-beach",
+ "days":[
+  {"date":"2027-12-01","type":"preview","hours":"Invite only","status":"estimated"},
+  {"date":"2027-12-02","type":"preview","hours":"Invite only","status":"estimated"},
+  {"date":"2027-12-03","type":"public","hours":"11am – 6pm","status":"estimated"},
+  {"date":"2027-12-04","type":"public","hours":"11am – 6pm","status":"estimated"},
+  {"date":"2027-12-05","type":"public","hours":"11am – 6pm","status":"estimated"}]}
+]

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-tier events</title>
+<meta name="claude:search" content="A calendar of high-tier art fairs around the world, starting with the Art Basel fairs. One view is a world map where you pick a country and a month to see each day's events with venue, address and opening hours; the other is a year calendar with a timeline of every fair. Like an event finder or a travel planner for the art world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111111,#ededed);--mute:light-dark(#5d5d5d,#a3a3a8);
+ --line:light-dark(#e3e3e3,#2a2a2e);--sea:light-dark(#f1f1ef,#16161a);--land:light-dark(#dcdcd8,#2b2b30);
+ --has:light-dark(#9a9a96,#5a5a62);--on:light-dark(#111111,#e6e6e6);--blue:light-dark(#1f3fd1,#7d93ff);--blue-soft:light-dark(#e6eafb,#1c2248);--panel:light-dark(#fafafa,#141417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button,select{font:inherit;color:inherit}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
+header h1{font-size:22px;font-weight:800;margin-right:auto}
+header h1 span{font-weight:500;opacity:.7}
+nav{display:flex;gap:4px;background:color-mix(in srgb,var(--bg) 14%,transparent);padding:4px;border-radius:999px}
+nav a{color:inherit;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.view[hidden]{display:none}
+/* map view */
+#map-view .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;min-height:calc(100vh - 72px)}
+.stage{background:var(--sea);position:sticky;top:0;height:calc(100vh - 72px);align-self:start;padding:20px 0 12px;display:flex;flex-direction:column}
+.stage h2{font-size:clamp(32px,4vw,50px);font-weight:800;padding:0 24px}
+.stage p.sub{color:var(--mute);margin:8px 24px 0;max-width:60ch}
+#worldmap{width:100%;flex:1;min-height:300px;display:block;margin-top:8px;touch-action:manipulation}
+#worldmap .c{fill:var(--land);stroke:var(--sea);stroke-width:.6;cursor:pointer;transition:fill .15s}
+#worldmap .c.has{fill:var(--has)}
+#worldmap .c.now{fill:var(--on)}
+#worldmap .c.sel{fill:var(--blue)}
+#worldmap .c:hover{fill:color-mix(in srgb,var(--blue) 55%,var(--land))}
+#worldmap .pin{cursor:pointer}
+#worldmap .pin circle.r{fill:var(--blue);stroke:var(--sea);stroke-width:2}
+#worldmap .pin circle.h{fill:none;stroke:var(--blue);stroke-width:1.5;opacity:.45}
+#worldmap .pin.off circle.r{fill:var(--has)}#worldmap .pin.off circle.h{stroke:var(--has)}
+#worldmap .pin text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:0 24px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:6px;font-size:13px;font-weight:600;opacity:0;transition:opacity .1s;white-space:nowrap}
+.side{padding:22px 24px 40px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+select{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.months button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;font-size:15px;position:relative}
+.months button small{display:block;font-size:11px;color:var(--mute);line-height:1;margin-top:-2px}
+.months button.has::after{content:"";position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.months button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.months button[aria-pressed=true] small{color:inherit;opacity:.7}
+.yearbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.yearbar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-width:44px;min-height:36px;cursor:pointer}
+.yearbar b{font-family:Archivo,sans-serif;font-size:18px}
+.res h3{font-size:24px;font-weight:800}
+.res .count{color:var(--mute);margin:4px 0 12px}
+.day{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px}
+.date{font-family:Archivo,sans-serif;line-height:1}
+.date b{display:block;font-size:30px;font-weight:800}
+.date span{font-size:13px;color:var(--mute);font-weight:500}
+.ev+.ev{margin-top:12px}
+.ev h4{margin:0;font-size:17px;font-weight:600}
+.ev .meta{font-size:14px;color:var(--mute)}
+.ev .hrs{font-weight:600;font-size:15px;margin:2px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.tag.public{background:var(--ink);color:var(--bg)}
+.tag.preview{border:1px solid var(--ink);padding:1px 7px}
+.st{font-size:12px;color:var(--mute)}
+.st.unconfirmed::before,.st.estimated::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e08a00;margin-right:5px}
+.st.estimated::before{background:#c43d3d}
+.past{opacity:.5}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:20px;color:var(--mute)}
+.empty button,.go{margin-top:10px;border:0;background:var(--blue);color:#fff;border-radius:10px;padding:0 16px;min-height:44px;font-weight:600;cursor:pointer}
+/* calendar view */
+#cal-view .top{background:var(--sea);padding-block:28px 24px}
+#cal-view h2{font-size:clamp(32px,4vw,50px);font-weight:800}
+#cal-view .sub{color:var(--mute);margin:8px 0 20px;max-width:70ch}
+.tl{position:relative;border-top:1px solid var(--line)}
+.tl .ticks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
+.tl .ticks span{padding:6px 0 6px 6px;border-left:1px solid var(--line)}
+.tl .row{position:relative;height:44px;border-bottom:1px solid var(--line)}
+.tl .row button{position:absolute;top:8px;height:28px;border:0;border-radius:6px;background:var(--blue);color:#fff;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;padding:0 8px;min-width:12px;overflow:visible;text-align:left}
+.tl .row button.pu{background:var(--ink)}.tl .row button{min-width:10px}.tl .row button.pv{background:var(--blue-soft);color:var(--blue)}
+.tl .row .lab{position:absolute;top:12px;font-size:13px;font-weight:600;white-space:nowrap}
+.tl .today{position:absolute;top:0;bottom:0;width:2px;background:#e08a00}
+.grid12{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 24px;padding-block:28px}
+.mo h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.mo .wk,.mo .ds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.mo .wk span{font-size:12px;color:var(--mute);padding-bottom:4px}
+.mo .ds button,.mo .ds span{aspect-ratio:1;border-radius:7px;font-size:14px;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0}
+.mo .ds button{cursor:pointer;font-weight:700}
+.mo .ds button.public{background:var(--ink);color:var(--bg)}
+.mo .ds button.preview{box-shadow:inset 0 0 0 2px var(--ink)}
+.mo .ds button.sel{background:var(--blue);color:#fff;box-shadow:none}
+.mo .ds span.td{box-shadow:inset 0 0 0 2px #e08a00}
+.mo .ds .pastd{opacity:.45}
+#detail{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding-block:16px 22px;z-index:2}
+#detail .day{border:0;padding:0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding-block:22px}
+footer p{margin:4px 0;max-width:90ch}
+@media(max-width:900px){#map-view .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.side{border-left:0;border-top:1px solid var(--line)}#worldmap{min-height:240px;flex:none;aspect-ratio:1.7}.stage{position:relative;height:auto}}
+@media(max-width:520px){header h1 span{display:none}.months{grid-template-columns:repeat(3,minmax(0,1fr))}.tl .row button span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <h1>High-tier events <span>· art fairs</span></h1>
+ <nav aria-label="Views"><a href="#map" id="tab-map">World map</a><a href="#calendar" id="tab-cal">Calendar</a></nav>
+</div></header>
+
+<main>
+<section id="map-view" class="view band" style="padding:0">
+ <div class="wrap">
+  <div class="stage">
+   <h2 id="map-title">Where the art world is</h2>
+   <p class="sub">Click a country or a city pin, then pick a month. Pins mark every fair in the calendar.</p>
+   <svg id="worldmap" role="img" aria-label="World map of event locations"></svg>
+   <div class="legend"><span><i style="background:var(--blue)"></i>Selected</span><span><i style="background:var(--on)"></i>Event this month</span><span><i style="background:var(--has)"></i>Events other months</span></div>
+   <div id="tip"></div>
+  </div>
+  <aside class="side">
+   <div><label class="f" for="country">Country</label><select id="country"></select></div>
+   <div>
+    <div class="yearbar"><button id="yprev" aria-label="Previous year">‹</button><b id="year"></b><button id="ynext" aria-label="Next year">›</button></div>
+    <div class="months" id="months" role="group" aria-label="Month"></div>
+   </div>
+   <div class="res" id="results" aria-live="polite"></div>
+  </aside>
+ </div>
+</section>
+
+<section id="cal-view" class="view" hidden>
+ <div class="top band"><div class="wrap">
+  <h2 id="cal-title">The year in fairs</h2>
+  <p class="sub">Dark bars are public days, pale bars are invite-only previews. Click a fair or any marked day for times and addresses.</p>
+  <div class="tl" id="timeline"></div>
+ </div></div>
+ <div class="band"><div class="wrap grid12" id="grid"></div></div>
+ <div id="detail" class="band" hidden><div class="wrap" id="detail-in"></div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p><span class="st unconfirmed">From press or a listing, not yet confirmed by the organiser</span> · <span class="st estimated">Estimated from last year's pattern</span></p>
+ <p>All times are local to the venue. Dates checked December 2026; confirm on the organiser's site before you travel. Map data: Natural Earth via world-atlas.</p>
+</div></footer>
+
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const t0=new Date();const today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+let fairs=[],days=[],world=null;
+const st={country:store.get('hte.country')||'all',year:0,month:0,calYear:0,selDay:null};
+
+Promise.all([fetch('data/events.json').then(r=>r.json()),fetch('data/countries-110m.json').then(r=>r.json())]).then(([ev,w])=>{
+ fairs=ev;world=w;
+ days=fairs.flatMap(f=>f.days.map(d=>({...d,f,dt:pd(d.date)}))).sort((a,b)=>a.dt-b.dt);
+ const next=days.find(d=>d.dt>=today)||days[days.length-1];
+ st.year=next.dt.getFullYear();st.month=next.dt.getMonth();st.calYear=st.year;
+ const sm=store.get('hte.ym');if(sm){const[y,m]=sm.split('-').map(Number);if(y&&m>=0){st.year=y;st.month=m}}
+ initMap();buildCountry();route();
+ window.addEventListener('hashchange',route);
+}).catch(e=>{$('#results').innerHTML='<p class="empty">Could not load the event data.</p>';console.error(e)});
+
+/* ---------- routing ---------- */
+function route(){
+ const cal=location.hash==='#calendar';
+ $('#map-view').hidden=cal;$('#cal-view').hidden=!cal;
+ if(!cal){$('#tab-map').setAttribute('aria-current','page');$('#tab-cal').removeAttribute('aria-current');renderSide();drawMap()}
+ else{$('#tab-cal').setAttribute('aria-current','page');$('#tab-map').removeAttribute('aria-current');renderCal()}
+}
+
+/* ---------- shared day card ---------- */
+const stText={confirmed:'',unconfirmed:'Not yet confirmed',estimated:'Estimated'};
+function evHTML(d,short){
+ return `<div class="ev"><span class="tag ${esc(d.type)}">${d.type==='public'?'Public day':'Preview'}</span><h4 style="display:inline">${esc(d.f.name)}</h4>
+ <div class="hrs">${esc(d.hours)} <span class="st ${esc(d.status)}">${esc(stText[d.status]||'')}</span></div>
+ <div class="meta">${short?esc(d.f.venue)+' · same address':`${esc(d.f.venue)}<br>${esc(d.f.address)}<br>${esc(d.f.tz)} · <a href="${esc(d.f.url)}" target="_blank" rel="noopener">Official site</a>`}</div></div>`;
+}
+function dayHTML(list,seen){
+ const dt=list[0].dt;
+ return `<div class="day${dt<today?' past':''}"><div class="date"><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><span>${MON[dt.getMonth()]}</span></div><div>${list.map(d=>{const s=seen&&seen.has(d.f.id);seen&&seen.add(d.f.id);return evHTML(d,s)}).join('')}</div></div>`;
+}
+const groupByDate=list=>{const m=new Map();for(const d of list){if(!m.has(d.date))m.set(d.date,[]);m.get(d.date).push(d)}return[...m.values()]};
+
+/* ---------- map view ---------- */
+const countryNames=()=>[...new Set(fairs.map(f=>f.country))].sort();
+function buildCountry(){
+ const sel=$('#country');
+ const names=countryNames();
+ if(st.country!=='all'&&!names.includes(st.country))st.country='all';
+ sel.innerHTML=`<option value="all">All countries</option>`+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ sel.value=st.country;
+ sel.addEventListener('change',()=>setCountry(sel.value));
+ $('#yprev').addEventListener('click',()=>{st.year--;saveYM();renderSide();drawMap()});
+ $('#ynext').addEventListener('click',()=>{st.year++;saveYM();renderSide();drawMap()});
+}
+function setCountry(c){st.country=c;$('#country').value=c;store.set('hte.country',c);renderSide();drawMap()}
+const saveYM=()=>store.set('hte.ym',`${st.year}-${st.month}`);
+const inCountry=d=>st.country==='all'||d.f.country===st.country;
+const inMonth=(d,y,m)=>d.dt.getFullYear()===y&&d.dt.getMonth()===m;
+
+function renderSide(){
+ $('#year').textContent=st.year;
+ $('#months').innerHTML=MON.map((m,i)=>{
+  const has=days.some(d=>inCountry(d)&&inMonth(d,st.year,i));
+  return `<button data-m="${i}" class="${has?'has':''}" aria-pressed="${i===st.month}">${m}</button>`}).join('');
+ $('#months').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.month=+b.dataset.m;saveYM();renderSide();drawMap()}));
+ const list=days.filter(d=>inCountry(d)&&inMonth(d,st.year,st.month));
+ const where=st.country==='all'?'Worldwide':st.country;
+ $('#map-title').textContent=`${where}, ${MONL[st.month]} ${st.year}`;
+ let html=`<h3>${list.length?esc(`${new Set(list.map(d=>d.f.id)).size} ${new Set(list.map(d=>d.f.id)).size>1?'fairs':'fair'}`):'Nothing on'}</h3>`;
+ if(list.length){
+  const g=groupByDate(list),seen=new Set();
+  html+=`<p class="count">${g.length} event days in ${esc(where==='Worldwide'?'the world':where)} this month</p>`+g.map(x=>dayHTML(x,seen)).join('');
+ }else{
+  const after=new Date(st.year,st.month+1,1);
+  const nx=days.find(d=>inCountry(d)&&d.dt>=after)||days.find(d=>inCountry(d));
+  html+=`<div class="empty">No events ${st.country==='all'?'anywhere':'in '+esc(st.country)} in ${MONL[st.month]} ${st.year}.`+
+   (nx?`<br><button id="jump">Next: ${esc(nx.f.city)}, ${nx.dt.getDate()} ${MON[nx.dt.getMonth()]} ${nx.dt.getFullYear()}</button>`:'')+`</div>`;
+  $('#results').innerHTML=html;
+  if(nx)$('#jump').addEventListener('click',()=>{st.year=nx.dt.getFullYear();st.month=nx.dt.getMonth();saveYM();renderSide();drawMap()});
+  return;
+ }
+ $('#results').innerHTML=html;
+}
+
+let proj,path,feats,svg,gC,gP;
+function initMap(){
+ feats=topojson.feature(world,world.objects.countries).features.filter(f=>f.properties.name!=='Antarctica');
+ svg=d3.select('#worldmap');gC=svg.append('g');gP=svg.append('g');
+ const tip=$('#tip');
+ gC.selectAll('path').data(feats).join('path').attr('class','c')
+  .on('mousemove',(e,f)=>{const r=$('.stage').getBoundingClientRect();tip.textContent=nameFor(f);tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top-30)+'px';tip.style.opacity=1})
+  .on('mouseleave',()=>tip.style.opacity=0)
+  .on('click',(e,f)=>{const n=nameFor(f);if(countryNames().includes(n))setCountry(st.country===n?'all':n);else setCountry('all')})
+  .append('title').text(f=>nameFor(f));
+ const ro=new ResizeObserver(drawMap);ro.observe($('#worldmap'));
+}
+function nameFor(f){const fr=fairs.find(x=>x.mapId===String(f.id));return fr?fr.country:f.properties.name}
+function drawMap(){
+ if(!svg||$('#map-view').hidden)return;
+ const el=$('#worldmap'),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+ svg.attr('viewBox',`0 0 ${w} ${h}`);
+ proj=d3.geoNaturalEarth1().fitExtent([[8,8],[w-8,h-8]],{type:'FeatureCollection',features:feats});
+ path=d3.geoPath(proj);
+ const anyIds=new Set(fairs.map(f=>f.mapId));
+ const nowIds=new Set(days.filter(d=>inMonth(d,st.year,st.month)).map(d=>d.f.mapId));
+ const selIds=new Set(fairs.filter(f=>f.country===st.country).map(f=>f.mapId));
+ gC.selectAll('path').attr('d',path).attr('class',f=>{const id=String(f.id);return 'c'+(anyIds.has(id)?' has':'')+(nowIds.has(id)?' now':'')+(selIds.has(id)?' sel':'')});
+ const cities=[...new Map(fairs.map(f=>[f.city,f])).values()];
+ const on=new Set(days.filter(d=>inMonth(d,st.year,st.month)).map(d=>d.f.city));
+ const g=gP.selectAll('g.pin').data(cities,f=>f.city).join(en=>{const p=en.append('g').attr('class','pin').attr('tabindex',0).attr('role','button');
+   p.append('circle').attr('class','h').attr('r',11);p.append('circle').attr('class','r').attr('r',5.5);p.append('text');
+   p.on('click',(e,f)=>setCountry(f.country)).on('keydown',(e,f)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setCountry(f.country)}});return p});
+ g.attr('transform',f=>`translate(${proj(f.coords)})`).classed('off',f=>!on.has(f.city)).attr('aria-label',f=>`${f.city}, ${f.country}`);
+ const left=new Set(['Miami Beach','Hong Kong']),below=new Set(['Paris']);
+ g.select('text').text(f=>f.city).attr('x',f=>left.has(f.city)?-14:14).attr('y',f=>below.has(f.city)?-10:5).attr('text-anchor',f=>left.has(f.city)?'end':'start');
+}
+
+/* ---------- calendar view ---------- */
+function renderCal(){
+ const y=st.calYear;
+ const yrs=[...new Set(days.map(d=>d.dt.getFullYear()))];
+ $('#cal-title').innerHTML=`<span>${y} in fairs</span>`;
+ const yd=days.filter(d=>d.dt.getFullYear()===y);
+ const span=(a,b)=>{const s=new Date(y,0,1),e=new Date(y+1,0,1),T=e-s;return[(a-s)/T*100,((b-a)/T*100)]};
+ const fy=fairs.filter(f=>f.days.some(d=>pd(d.date).getFullYear()===y));
+ let tl=`<div class="ticks">${MON.map(m=>`<span>${m}</span>`).join('')}</div>`;
+ tl+=fy.map(f=>{
+  const ds=f.days.map(d=>({...d,dt:pd(d.date)})).filter(d=>d.dt.getFullYear()===y);
+  const pv=ds.filter(d=>d.type==='preview'),pu=ds.filter(d=>d.type==='public');
+  const bar=(arr,cls)=>{if(!arr.length)return'';const a=arr[0].dt,b=new Date(+arr[arr.length-1].dt+864e5);const[l,w]=span(a,b);return `<button class="${cls}" data-d="${arr[0].date}" style="left:${l}%;width:${w}%" aria-label="${esc(f.name)} ${cls==='pv'?'preview':'public days'}"></button>`};
+  const end=ds[ds.length-1].dt;const[l,w]=span(ds[0].dt,new Date(+end+864e5));const right=l+w<72;
+  const lab=`<span class="lab" style="${right?`left:calc(${l+w}% + 8px)`:`right:calc(${100-l}% + 8px)`}">${esc(f.city)} · ${ds[0].dt.getDate()} ${MON[ds[0].dt.getMonth()]}–${end.getDate()} ${MON[end.getMonth()]}</span>`;
+  return `<div class="row">${bar(pv,'pv')}${bar(pu,'pu')}${lab}</div>`}).join('');
+ if(today.getFullYear()===y){const[l]=span(today,today);tl+=`<div class="today" style="left:${l}%" title="Today"></div>`}
+ if(yrs.length>1)tl=`<div class="yearbar" style="max-width:220px"><button id="cprev" aria-label="Previous year">‹</button><b>${y}</b><button id="cnext" aria-label="Next year">›</button></div>`+tl;
+ $('#timeline').innerHTML=tl;
+ $('#timeline').querySelectorAll('.row button').forEach(b=>b.addEventListener('click',()=>selDay(b.dataset.d)));
+ const cp=$('#cprev'),cn=$('#cnext');
+ if(cp){cp.disabled=y<=Math.min(...yrs);cn.disabled=y>=Math.max(...yrs);cp.addEventListener('click',()=>{st.calYear--;renderCal()});cn.addEventListener('click',()=>{st.calYear++;renderCal()})}
+ const byDate=new Map(groupByDate(yd).map(g=>[g[0].date,g]));
+ $('#grid').innerHTML=MONL.map((mn,m)=>{
+  const first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
+  let cells='';for(let i=0;i<off;i++)cells+='<span></span>';
+  for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=key(dt),g=byDate.get(k),past=dt<today?' pastd':'';
+   if(g){const t=g.some(x=>x.type==='public')?'public':'preview';cells+=`<button class="${t}${k===st.selDay?' sel':''}${past}" data-d="${k}" aria-label="${d} ${mn}: ${esc(g.map(x=>x.f.name).join(', '))}">${d}</button>`}
+   else cells+=`<span class="${+dt===+today?'td':''}${past}">${d}</span>`}
+  return `<div class="mo"><h3>${mn}</h3><div class="wk">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="ds">${cells}</div></div>`}).join('');
+ $('#grid').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>selDay(b.dataset.d)));
+ showDetail();
+}
+function selDay(k){st.selDay=k;const y=pd(k).getFullYear();if(y!==st.calYear){st.calYear=y}renderCal();$('#detail').scrollIntoView({block:'nearest'})}
+function showDetail(){
+ const g=days.filter(d=>d.date===st.selDay);
+ $('#detail').hidden=!g.length;
+ if(g.length)$('#detail-in').innerHTML=dayHTML(g)+`<button class="go" id="closeD">Close</button>`,$('#closeD').addEventListener('click',()=>{st.selDay=null;renderCal()});
+}
+}
+</script>
+</body>
+</html>
