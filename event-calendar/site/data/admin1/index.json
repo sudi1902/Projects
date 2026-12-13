@@ -1,0 +1,112 @@
+{
+ "840": {
+  "unit": "State",
+  "desc": "50 states and 1 federal district (Washington, D.C.)",
+  "map": true
+ },
+ "124": {
+  "unit": "Province or territory",
+  "desc": "10 provinces and 3 territories",
+  "map": true
+ },
+ "036": {
+  "unit": "State or territory",
+  "desc": "6 states and 2 mainland territories",
+  "map": true
+ },
+ "826": {
+  "unit": "Country",
+  "desc": "4 countries: England, Scotland, Wales and Northern Ireland",
+  "map": true
+ },
+ "250": {
+  "unit": "Region",
+  "desc": "13 regions in mainland France, plus 5 overseas regions",
+  "map": true
+ },
+ "380": {
+  "unit": "Region",
+  "desc": "20 regions",
+  "map": true
+ },
+ "724": {
+  "unit": "Autonomous community",
+  "desc": "17 autonomous communities and 2 autonomous cities",
+  "map": true
+ },
+ "620": {
+  "unit": "District",
+  "desc": "18 districts on the mainland, plus 2 autonomous regions (Azores and Madeira)",
+  "map": true
+ },
+ "372": {
+  "unit": "County",
+  "desc": "26 counties, shown here by local council area",
+  "map": true
+ },
+ "528": {
+  "unit": "Province",
+  "desc": "12 provinces",
+  "map": true
+ },
+ "756": {
+  "unit": "Canton",
+  "desc": "26 cantons",
+  "map": true
+ },
+ "040": {
+  "unit": "State",
+  "desc": "9 states (Bundesländer)",
+  "map": true
+ },
+ "246": {
+  "unit": "Region",
+  "desc": "Regions (maakunta)",
+  "map": true
+ },
+ "300": {
+  "unit": "Region",
+  "desc": "13 regions, plus the self-governing monastic state of Mount Athos",
+  "map": true
+ },
+ "784": {
+  "unit": "Emirate",
+  "desc": "7 emirates",
+  "map": true
+ },
+ "682": {
+  "unit": "Region",
+  "desc": "13 regions",
+  "map": true
+ },
+ "634": {
+  "unit": "Municipality",
+  "desc": "Municipalities (baladiyat)",
+  "map": true
+ },
+ "410": {
+  "unit": "Province or metropolitan city",
+  "desc": "17 top-level divisions: 9 provinces and 8 special and metropolitan cities",
+  "map": true
+ },
+ "344": {
+  "unit": "District",
+  "desc": "18 districts",
+  "map": true
+ },
+ "702": {
+  "unit": "District",
+  "desc": "A city-state, divided into 5 community districts",
+  "map": true
+ },
+ "492": {
+  "unit": "",
+  "desc": "A city-state with no states or provinces",
+  "map": false
+ },
+ "652": {
+  "unit": "",
+  "desc": "An overseas collectivity of France, with no subdivisions",
+  "map": false
+ }
+}
