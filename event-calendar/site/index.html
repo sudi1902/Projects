@@ -346,18 +346,18 @@ const SC=[
  ['stropez','frame','Saint-Tropez','Les Voiles','Sep – Oct','#47668a'],
  ['pfw','out','Paris','Fashion Week','Jan · Mar · Jun · Sep','#a3606d'],
  ['cannes','serif','Cannes','','Festival · 11–22 May'],
- ['whiteturf','full','St. Moritz','White Turf','February','#fff'],
+ ['whiteturf','full','St. Moritz','White Turf','February','#f6f5f1'],
  ['derby','split','Derby','Kentucky','1 May','#b5452f'],
- ['metgala','frame','The Met Gala','','First Monday in May','#111'],
- ['davos','full','Davos','World Economic Forum','January','#fff'],
- ['venice','out','Venezia','Biennale','From 8 May','#47668a'],
- ['ascot','serif','Royal Ascot','','15–19 June'],
+ ['operaball','frame','Opernball','Vienna','February','#1c1c1a'],
+ ['davos','full','Davos','World Economic Forum','January','#f6f5f1'],
+ ['capri','out','Capri','In season','June – August','#47668a'],
+ ['snowpolo','serif','Snow Polo','','St. Moritz · January'],
  ['lemans','full','Le Mans','24 Heures','June','#c4392b'],
  ['goodwood','flash','Goodwood','','July'],['henley','flash','Henley','','Regatta · June'],['pebble','flash','Pebble Beach','','Concours · August'],
  ['como','flash','Villa d’Este','','Lake Como · May'],['yachtshow','flash','Monaco','','Yacht Show · September'],['stbarths','flash','St. Barths','','Bucket · March'],
- ['masters','flash','Augusta','','The Masters · April'],['snowpolo','flash','Snow Polo','','St. Moritz · January'],['operaball','flash','Opernball','','Vienna · February'],
- ['coachella','flash','Coachella','','April'],['vegas','flash','Las Vegas','','Grand Prix · November'],['oscars','flash','Oscars','','Los Angeles · March'],
- ['artbaselmiami','flash','Miami Beach','','Art Basel · December'],['gstaad','flash','Gstaad','','Winter'],['capri','flash','Capri','','Summer'],['mykonos','flash','Mykonos','','July – August'],
+ ['masters','flash','Augusta','','The Masters · April'],['coachella','flash','Coachella','','April'],['vegas','flash','Las Vegas','','Grand Prix · November'],
+ ['oscars','flash','Oscars','','Los Angeles · March'],['artbaselmiami','flash','Miami Beach','','Art Basel · December'],['gstaad','flash','Gstaad','','Winter'],
+ ['mykonos','flash','Mykonos','','July – August'],['burningman','flash','Black Rock','','Burning Man · August'],
 ];
 const ph=k=>`<div class="ph"><img src="${M}${k}.jpg" alt="" decoding="async"></div>`;
 const LAY={
@@ -373,7 +373,7 @@ add('s-open','<div class="t dd"><small>Hevnt — a design studio presents</small
 const nSlow=SC.findIndex(s=>s[1]==='flash');
 SC.forEach((s,i)=>add('l-'+s[1],LAY[s[1]](s),s[2],i<nSlow?820:Math.max(380,520-(i-nSlow)*9)));
 /* moodboard: the season's photos scattered in depth */
-{const pick=['monaco','cannes','ascot','capri','metgala','stropez','gstaad','venice','derby','coachella','como','mykonos','pfw','lemans','stbarths','wimbledon'];
+{const pick=['monaco','cannes','snowpolo','capri','operaball','stropez','gstaad','masters','henley','coachella','como','mykonos','pfw','lemans','stbarths','wimbledon'];
  const c=add('s-cloud','<div class="mid dd"><span class="rise"><span>and everywhere</span></span><span class="rise d1"><span>in between</span></span></div>','Everywhere else',1500);
  let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
  pick.forEach((k,j)=>{const d=document.createElement('div');const w=9+rnd()*9,row=Math.floor(j/4),col=j%4;
