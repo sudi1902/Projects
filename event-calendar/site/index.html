@@ -169,8 +169,15 @@ footer .st{font-size:13px;margin-right:12px}
 #intro .cap{position:absolute;font:500 13px/1.3 Inter,sans-serif;letter-spacing:.02em;opacity:0}
 #intro .on .cap{animation:fade .4s .3s forwards}
 @keyframes fade{to{opacity:1}}
-#intro .folio{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;font:500 12px Inter,sans-serif;opacity:.8;z-index:2;mix-blend-mode:difference;color:#fff}
-#intro .skip{position:absolute;right:20px;bottom:20px;z-index:3;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:0 18px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+#intro .chrome{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:difference;color:#fff;font:500 11px/1.25 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#intro .chrome>*{position:absolute}
+#intro .chrome .tl{top:20px;left:24px}#intro .chrome .tr{top:20px;right:24px;text-align:right}
+#intro .chrome .bl{bottom:24px;left:24px;font-variant-numeric:tabular-nums}
+#intro .chrome .bl b{font-weight:500;opacity:.55;margin-left:1.2em}
+#intro .chrome .bar{left:24px;right:24px;bottom:12px;height:1px;background:rgba(255,255,255,.25)}
+#intro .chrome .bar i{display:block;height:100%;width:0;background:#fff;transition:width .5s linear}
+@media(max-width:560px){#intro .chrome .tr{display:none}}
+#intro .skip{position:absolute;right:20px;bottom:26px;z-index:3;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:0 18px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
 /* scene art */
 .s-monaco{background:#0b0b0b}
 .s-monaco .big{font-size:min(34vw,62vh);line-height:.8;color:#d62d20;position:absolute;bottom:-4vh;left:-2vw;white-space:nowrap}
@@ -212,11 +219,15 @@ footer .st{font-size:13px;margin-right:12px}
 .s-snow .mtn{position:absolute;bottom:0;left:-10%;right:-10%;height:55vh;background:#1b2a4a;clip-path:polygon(0 100%,18% 40%,30% 62%,48% 8%,63% 55%,74% 35%,100% 100%)}
 .s-snow .cap2{position:absolute;bottom:0;left:-10%;right:-10%;height:55vh;background:#fff;clip-path:polygon(41% 26%,48% 8%,55% 30%,51% 26%,47% 33%)}
 .s-snow .ital{position:absolute;top:16vh;font-style:italic;font-size:min(12vw,18vh);color:#1b2a4a;line-height:1}
-.s-sheet{background:#0b0b0b;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:6px;padding:6px}
-.s-sheet div{display:grid;place-items:center;font-size:min(6vw,7vh);opacity:0;transform:scale(1.08)}
-.s-sheet.on div{animation:pop .35s forwards}
-@keyframes pop{to{opacity:1;transform:none}}
+.s-cloud{background:#f2f0eb;color:#111;perspective:900px}
+.s-cloud .pl{position:absolute;display:grid;place-items:center;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.18);opacity:0;transform:translate3d(0,0,-600px);filter:blur(10px);white-space:nowrap;overflow:hidden}
+.s-cloud.on .pl{animation:fly .9s cubic-bezier(.15,.75,.2,1) forwards}
+@keyframes fly{to{opacity:1;transform:none;filter:none}}
+.s-cloud .mid{position:relative;z-index:3;background:#f2f0eb;padding:2vh 3vw;font-style:italic;font-size:min(7vw,10vh);line-height:1;text-align:center;mix-blend-mode:multiply}
 .s-end{background:#f7f5f1;color:#0b0b0b;text-align:center}
+.s-end::before{content:"";position:absolute;inset:52px 18px;border:0 solid #1f3fd1;pointer-events:none}
+.s-end.on::before{animation:frame .7s .2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes frame{to{border-width:clamp(8px,1.4vw,16px)}}
 .s-end .logo{font-weight:900;font-size:min(30vw,40vh);line-height:.9;letter-spacing:-.03em;display:flex;justify-content:center}
 .s-end .logo span{display:inline-block;opacity:0;transform:translateY(30%);filter:blur(8px)}
 .s-end.on .logo span{animation:ink .9s cubic-bezier(.2,.8,.2,1) forwards}
@@ -232,19 +243,16 @@ footer .st{font-size:13px;margin-right:12px}
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Hevnt opening titles" aria-live="off">
- <div class="folio"><span>Hevnt — the 2027 issue</span><span>The season, everywhere</span></div>
- <section class="sc s-monaco"><div class="zoom"><div class="chk"></div><div class="big an">Monaco</div></div><div class="ital dd"><span class="rise"><span>Grand Prix</span></span></div><div class="cap" style="left:24px;bottom:12vh;color:#fff">4–6 June · Circuit de Monaco</div></section>
- <section class="sc s-basel"><div class="l"><div class="frame"><i></i></div><div class="ital dd"><span class="rise"><span>Art fair</span></span></div></div><div class="r"><div class="vert an">Basel</div></div></section>
- <section class="sc s-lawn"><div class="zoom"><div class="line"></div><div class="ball"></div></div><div class="ital dd"><span class="rise"><span>Wimbledon</span></span></div><div class="cap" style="left:24px;bottom:8vh;color:#fff">From 28 June · SW19</div></section>
- <section class="sc s-sea"><div class="zoom"><div class="sun"></div><div class="sail a"></div><div class="sail b"></div></div><div class="ital dd"><span class="rise"><span>Saint-Tropez</span></span></div><div class="cap" style="right:24px;top:9vh;color:#0d4f8b">Les Voiles · September</div></section>
- <section class="sc s-paris"><div class="out an">Paris</div><div class="runway"></div><div class="ital dd"><span class="rise"><span>Fashion</span></span><span class="rise d1"><span>Week</span></span></div></section>
- <section class="sc s-cannes"><div class="strip t"></div><div class="strip b"></div><div><div class="ital dd"><span class="rise"><span>Cannes</span></span></div><span class="palm dd">Festival · 11–22 May</span></div></section>
- <section class="sc s-snow"><div class="zoom"><div class="mtn"></div><div class="cap2"></div></div><div class="ital dd"><span class="rise"><span>St. Moritz</span></span></div><div class="cap" style="left:24px;bottom:5vh;color:#fff">White Turf · February</div></section>
- <section class="sc s-sheet">
-  <div class="an" style="background:#d62d20">Derby</div><div class="dd" style="background:#f7f5f1;color:#111;font-style:italic">Met Gala</div><div class="an" style="background:#1f3fd1">Davos</div><div class="dd" style="background:#ff3e8a;color:#111;font-style:italic">Venice</div>
-  <div class="dd" style="background:#2f6b2a;font-style:italic">Ascot</div><div class="an" style="background:#d8c49a;color:#111">Miami</div><div class="dd" style="background:#0d4f8b;font-style:italic">Le Mans</div><div class="an" style="background:#f7f5f1;color:#111">Coachella</div>
- </section>
- <section class="sc s-end"><div><div class="logo dd" aria-label="Hevnt"><span>H</span><span>e</span><span>v</span><span>n</span><span>t</span></div><div class="rule"></div><div class="sp">sponsored by <b>Kollections</b></div></div></section>
+ <div class="chrome" aria-hidden="true"><span class="tl">Hevnt®</span><span class="tr">Issue 01 — 2027<br>The season, everywhere</span><span class="bl" id="ix">01 / 09<b>Monaco</b></span><span class="bar"><i id="bar"></i></span></div>
+ <section class="sc s-monaco" data-n="Monaco"><div class="zoom"><div class="chk"></div><div class="big an">Monaco</div></div><div class="ital dd"><span class="rise"><span>Grand Prix</span></span></div><div class="cap" style="left:24px;bottom:12vh;color:#fff">4–6 June · Circuit de Monaco</div></section>
+ <section class="sc s-basel" data-n="Basel"><div class="l"><div class="frame"><i></i></div><div class="ital dd"><span class="rise"><span>Art fair</span></span></div></div><div class="r"><div class="vert an">Basel</div></div></section>
+ <section class="sc s-lawn" data-n="London"><div class="zoom"><div class="line"></div><div class="ball"></div></div><div class="ital dd"><span class="rise"><span>Wimbledon</span></span></div><div class="cap" style="left:24px;bottom:8vh;color:#fff">From 28 June · SW19</div></section>
+ <section class="sc s-sea" data-n="Saint-Tropez"><div class="zoom"><div class="sun"></div><div class="sail a"></div><div class="sail b"></div></div><div class="ital dd"><span class="rise"><span>Saint-Tropez</span></span></div><div class="cap" style="right:24px;top:9vh;color:#0d4f8b">Les Voiles · September</div></section>
+ <section class="sc s-paris" data-n="Paris"><div class="out an">Paris</div><div class="runway"></div><div class="ital dd"><span class="rise"><span>Fashion</span></span><span class="rise d1"><span>Week</span></span></div></section>
+ <section class="sc s-cannes" data-n="Cannes"><div class="strip t"></div><div class="strip b"></div><div><div class="ital dd"><span class="rise"><span>Cannes</span></span></div><span class="palm dd">Festival · 11–22 May</span></div></section>
+ <section class="sc s-snow" data-n="St. Moritz"><div class="zoom"><div class="mtn"></div><div class="cap2"></div></div><div class="ital dd"><span class="rise"><span>St. Moritz</span></span></div><div class="cap" style="left:24px;bottom:5vh;color:#fff">White Turf · February</div></section>
+ <section class="sc s-cloud" data-n="Everywhere else"><div class="mid dd"><span class="rise"><span>and everywhere</span></span><span class="rise d1"><span>in between</span></span></div></section>
+ <section class="sc s-end" data-n="Hevnt"><div><div class="logo dd" aria-label="Hevnt"><span>H</span><span>e</span><span>v</span><span>n</span><span>t</span></div><div class="rule"></div><div class="sp">sponsored by <b>Kollections</b></div></div></section>
  <button class="skip" id="skip">Skip intro</button>
 </div>
 <header class="band"><div class="wrap">
@@ -304,11 +312,23 @@ const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);intro.cl
 document.body.style.overflow='hidden';
 intro.addEventListener('click',finish);
 document.addEventListener('keydown',e=>{if(!done&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();finish()}},{once:false});
-const show=i=>{scenes.forEach((s,j)=>s.classList.toggle('on',j===i))};
+const ix=document.getElementById('ix'),bar=document.getElementById('bar');
+const pad=n=>String(n).padStart(2,'0');
+const show=i=>{scenes.forEach((s,j)=>s.classList.toggle('on',j===i));
+ ix.innerHTML=`${pad(i+1)} / ${pad(scenes.length)}<b>${scenes[i].dataset.n||''}</b>`;bar.style.width=(i+1)/scenes.length*100+'%'};
+/* the cloud: event "plates" scattered in depth, like a moodboard flying past */
+{const cloud=intro.querySelector('.s-cloud');
+ const P=[['Derby','#d62d20','an'],['Met Gala','#111','dd'],['Davos','#1f3fd1','an'],['Venice','#ff3e8a','dd'],['Ascot','#2f6b2a','dd'],['Miami','#d8c49a','an'],['Le Mans','#0d4f8b','dd'],['Coachella','#ff6a13','an'],['Gstaad','#1b2a4a','dd'],['Frieze','#111','an'],['Henley','#5b7f3a','dd'],['Sundance','#b23a2a','an'],['Lake Como','#3d6e8f','dd'],['Aspen','#e8e2d6','an'],['Goodwood','#6e5520','dd'],['Mustique','#0fa3a3','dd']];
+ let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ P.forEach(([t,c,f],k)=>{const d=document.createElement('div');const w=8+rnd()*14,a=k%3?.75:1.3;
+  const row=Math.floor(k/4),col=k%4,x=col*25+2+rnd()*10,y=[2,14,58,70][row]+rnd()*6;
+  d.className='pl '+f;d.textContent=t;
+  d.style.cssText=`left:${x}%;top:${y}%;width:${w}vw;height:${w*a}vw;max-height:30vh;background:${c};font-size:min(${w/5}vw,4vh);${f==='dd'?'font-style:italic;':''}${c==='#e8e2d6'?'color:#111;':''}animation-delay:${(k*.035).toFixed(3)}s;z-index:${k%5===0?2:0}`;
+  cloud.appendChild(d)})}
 const start=()=>{
  if(reduce){show(scenes.length-1);timers.push(setTimeout(finish,2600));return}
  const cut=720;let t=0;
- scenes.slice(0,-1).forEach((s,i)=>{timers.push(setTimeout(()=>show(i),t));t+=i===scenes.length-2?900:cut});
+ scenes.slice(0,-1).forEach((s,i)=>{timers.push(setTimeout(()=>show(i),t));t+=i===scenes.length-2?1300:cut});
  timers.push(setTimeout(()=>show(scenes.length-1),t));
  timers.push(setTimeout(finish,t+3200));
 };
