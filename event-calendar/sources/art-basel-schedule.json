@@ -13,7 +13,7 @@
   {"date":"2027-01-28","type":"public","hours":"1pm – 9pm","status":"unconfirmed"},
   {"date":"2027-01-29","type":"public","hours":"1pm – 9pm","status":"unconfirmed"},
   {"date":"2027-01-30","type":"public","hours":"1pm – 9pm","status":"unconfirmed"}]},
-{"id":"ab-hongkong-2027","name":"Art Basel Hong Kong","series":"Art Basel","city":"Hong Kong","country":"Hong Kong","mapId":"344","alsoIn":"156","coords":[114.173,22.283],"focus":[[112.6,21.3],[115.4,23.6]],"tz":"Hong Kong time (GMT+8)","venue":"Hong Kong Convention and Exhibition Centre","address":"1 Harbour Road / 1 Expo Drive, Wan Chai, Hong Kong","url":"https://www.artbasel.com/hong-kong",
+{"id":"ab-hongkong-2027","name":"Art Basel Hong Kong","series":"Art Basel","city":"Hong Kong","country":"Hong Kong","mapId":"344","alsoIn":"156","coords":[114.173,22.279],"focus":[[112.6,21.3],[115.4,23.6]],"tz":"Hong Kong time (GMT+8)","venue":"Hong Kong Convention and Exhibition Centre","address":"1 Harbour Road / 1 Expo Drive, Wan Chai, Hong Kong","url":"https://www.artbasel.com/hong-kong",
  "days":[
   {"date":"2027-03-23","type":"preview","hours":"Invite only","status":"confirmed"},
   {"date":"2027-03-24","type":"preview","hours":"Invite only; vernissage 4pm – 8pm","status":"unconfirmed"},
