@@ -278,7 +278,7 @@ footer a,.credits a{color:var(--on-dark-mute)}
 @media(max-width:900px){.rail{top:20px}}
 @media(max-width:560px){.feed{padding:24px 6px 40px 18px}.side{grid-template-columns:minmax(0,1fr) 40px}}
 /* ---------- opening montage ---------- */
-#intro{position:fixed;inset:0;z-index:100;background:#0b0b0b;color:#fff;overflow:hidden;cursor:pointer;transition:opacity .7s ease,visibility .7s}
+#intro{position:fixed;inset:0;z-index:100;background:#0b0b0b;color:#fff;overflow:hidden;cursor:pointer;transition:opacity .45s ease,visibility .45s}
 #intro.gone{opacity:0;visibility:hidden}
 .dd{font-family:var(--serif);font-style:normal!important;font-weight:400}
 .an{font-family:var(--sans);font-weight:900;text-transform:uppercase;letter-spacing:-.04em}
@@ -286,7 +286,7 @@ footer a,.credits a{color:var(--on-dark-mute)}
 #intro .sc.on{opacity:1;visibility:visible}
 #intro .ph{position:absolute;inset:0;overflow:hidden;background:#222}
 #intro .ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.14)}
-#intro .on .ph img{animation:kb 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+#intro .on .ph img{animation:kb .7s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes kb{to{transform:scale(1.02)}}
 #intro .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
 #intro .rise{display:block;overflow:hidden;line-height:1.02}
@@ -294,6 +294,8 @@ footer a,.credits a{color:var(--on-dark-mute)}
 #intro .on .rise>span{animation:rise .55s cubic-bezier(.2,.8,.2,1) forwards}
 #intro .on .rise.d1>span{animation-delay:.1s}#intro .on .rise.d2>span{animation-delay:.2s}
 @keyframes rise{to{transform:none}}
+#intro .sc:not(.s-end) .rise>span{transform:none;animation:none!important}
+#intro .sc:not(.s-end) .cap{opacity:1;animation:none!important}
 #intro .cap{position:absolute;font:500 11px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:0;z-index:1}
 #intro .on .cap{animation:fade .4s .25s forwards}
 @keyframes fade{to{opacity:1}}
@@ -339,21 +341,21 @@ footer a,.credits a{color:var(--on-dark-mute)}
 #intro .s-open .t small{display:block;font:500 12px var(--sans);letter-spacing:.4em;text-transform:uppercase;font-style:normal;margin-bottom:3vh;opacity:.7}
 #intro .s-end{background:var(--bg);color:var(--ink);text-align:center}
 #intro .s-end::before{content:"";position:absolute;inset:52px 18px;border:0 solid var(--seal);pointer-events:none}
-#intro .s-end.on::before{animation:frame .7s .2s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .s-end.on::before{animation:frame .5s .1s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes frame{to{border-width:1px}}
 #intro .s-end .logo{font-weight:400;font-size:min(24vw,34vh);line-height:.9;letter-spacing:.06em;display:flex;justify-content:center}
 #intro .s-end .logo span{display:inline-block;opacity:0;transform:translateY(30%);filter:blur(8px)}
-#intro .s-end.on .logo span{animation:ink .9s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .s-end.on .logo span{animation:ink .6s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes ink{to{opacity:1;transform:none;filter:none}}
 #intro .s-end .rule{width:0;height:1px;background:var(--ink);margin:3vh auto 2vh}
-#intro .s-end.on .rule{animation:rule .8s .9s forwards}
+#intro .s-end.on .rule{animation:rule .5s .35s forwards}
 @keyframes rule{to{width:min(320px,50vw)}}
 #intro .s-end .sp{font:italic 400 min(4.4vw,22px) var(--serif);opacity:0}
 #intro .s-end .sp{font-style:normal!important;letter-spacing:.08em}#intro .s-end .sp b{font-weight:600;font-style:normal}
 #intro .s-end .seal{width:min(54px,7vh);height:min(54px,7vh);margin:0 auto 4vh;background:var(--seal);color:var(--paper);display:grid;place-items:center;font:600 min(26px,3.4vh) var(--serif);border-radius:2px;transform:rotate(-3deg) scale(.6);opacity:0}
-#intro .s-end.on .seal{animation:stamp .5s 1.7s cubic-bezier(.3,1.6,.5,1) forwards}
+#intro .s-end.on .seal{animation:stamp .4s .8s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes stamp{to{opacity:1;transform:rotate(-3deg)}}
-#intro .s-end.on .sp{animation:fade .8s 1.3s forwards}
+#intro .s-end.on .sp{animation:fade .5s .55s forwards}
 /* preloader */
 #intro .pre{position:absolute;inset:0;z-index:4;background:#0b0b0b;transition:opacity .4s}
 #intro .pre.done{opacity:0;pointer-events:none}
@@ -463,23 +465,16 @@ const LAY={
  flash:([k,,n,s,d])=>`${ph(k)}<div class="t an">${H(n)}</div><div class="cap">${H(d)}</div>`,
 };
 const add=(cls,html,name,ms)=>{const s=document.createElement('section');s.className='sc '+cls;s.innerHTML=html;s.dataset.n=name;s.dataset.ms=ms;intro.insertBefore(s,intro.querySelector('.chrome'));return s};
-add('s-open','<div class="t dd"><small>Hevnt — a design studio presents</small><span class="rise"><span>The 2027 season</span></span></div>','Hevnt',1100);
-const nSlow=SC.findIndex(s=>s[1]==='flash');
-SC.forEach((s,i)=>add('l-'+s[1],LAY[s[1]](s),s[2],i<nSlow?820:Math.max(380,520-(i-nSlow)*9)));
-/* moodboard: the season's photos scattered in depth */
-{const pick=['monaco','cannes','snowpolo','capri','operaball','stropez','gstaad','masters','henley','coachella','como','mykonos','pfw','lemans','stbarths','wimbledon'];
- const c=add('s-cloud','<div class="mid dd"><span class="rise"><span>and everywhere</span></span><span class="rise d1"><span>in between</span></span></div>','Everywhere else',1500);
- let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
- pick.forEach((k,j)=>{const d=document.createElement('div');const w=9+rnd()*9,row=Math.floor(j/4),col=j%4;
-  d.className='pl';d.innerHTML=`<img src="${M}${k}.jpg" alt=""><i>${H((SC.find(s=>s[0]===k)||[,,''])[2])}</i>`;
-  d.style.cssText=`left:${col*25+2+rnd()*10}%;top:${[2,14,57,69][row]+rnd()*5}%;width:${w}vw;height:${w*(j%3?.72:1.25)}vw;max-height:26vh;animation-delay:${(j*.04).toFixed(2)}s`;
-  c.appendChild(d)})}
-add('s-end','<div><div class="seal">H</div><div class="logo dd" aria-label="Hevnt"><span>H</span><span>e</span><span>v</span><span>n</span><span>t</span></div><div class="rule"></div><div class="sp">sponsored by <b>Kollections</b></div></div>','Hevnt',3400);
+add('s-open','<div class="t dd"><small>Hevnt — a design studio presents</small><span class="rise"><span>The 2027 season</span></span></div>','Hevnt',450);
+/* 6-second cut: the photos accelerate from ~210ms to ~70ms each, ~3.5s in all */
+{const N=SC.length,raw=SC.map((_,i)=>210-140*i/(N-1)),k=3500/raw.reduce((a,b)=>a+b,0);
+ SC.forEach((s,i)=>add('l-'+s[1],LAY[s[1]](s),s[2],Math.round(raw[i]*k)))}
+add('s-end','<div><div class="seal">H</div><div class="logo dd" aria-label="Hevnt"><span>H</span><span>e</span><span>v</span><span>n</span><span>t</span></div><div class="rule"></div><div class="sp">sponsored by <b>Kollections</b></div></div>','Hevnt',1500);
 
 const scenes=[...intro.querySelectorAll('.sc')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const timers=[];let done=false;
-const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);intro.classList.add('gone');setTimeout(()=>intro.remove(),800);document.body.style.overflow=''};
+const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);intro.classList.add('gone');setTimeout(()=>intro.remove(),500);document.body.style.overflow=''};
 document.body.style.overflow='hidden';
 intro.addEventListener('click',finish);
 document.addEventListener('keydown',e=>{if(!done&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();finish()}});
@@ -498,7 +493,8 @@ let got=0,shown=0;const pct=document.getElementById('pct');
 const tick=()=>{const want=Math.round(got/imgs.length*100);if(shown<want)shown+=Math.max(1,Math.ceil((want-shown)/6));pct.textContent=String(Math.min(shown,100)).padStart(3,'0');if(!done&&shown<100)requestAnimationFrame(tick)};
 requestAnimationFrame(tick);
 const loads=imgs.map(src=>new Promise(res=>{const im=new Image();im.onload=im.onerror=()=>{got++;res()};im.src=src}));
-Promise.race([Promise.all([...loads,document.fonts?.ready]),new Promise(r=>setTimeout(r,7000))]).then(()=>{got=imgs.length;setTimeout(()=>{if(!done)play()},reduce?0:450)});
+/* start once the fonts and the first photos are in (at most ~1.2s); the rest keep loading during the cut */
+Promise.race([Promise.all([...loads.slice(0,10),document.fonts?.ready]),new Promise(r=>setTimeout(r,1200))]).then(()=>{got=imgs.length;setTimeout(()=>{if(!done)play()},reduce?0:120)});
 }
 </script>
 <script src="lib/d3.min.js"></script>
