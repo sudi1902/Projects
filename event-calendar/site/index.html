@@ -52,7 +52,7 @@ nav a[aria-current=page]::after,nav a:hover::after{transform:none}
 .mv{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100vh - 78px)}
 [data-mode=country] .mv{grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr)}
 .stage{background:var(--sea);position:sticky;top:0;height:calc(100vh - 78px);align-self:start;padding:34px 0 18px;display:flex;flex-direction:column;overflow:hidden}
-.stage::after{content:"地図";position:absolute;right:22px;top:34px;writing-mode:vertical-rl;font:400 13px var(--serif);letter-spacing:.6em;color:var(--mute);pointer-events:none}
+.stage::after{content:"Atlas — N° 01";position:absolute;right:22px;top:34px;writing-mode:vertical-rl;font:500 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mute);pointer-events:none}
 .stage .head{display:flex;gap:22px;align-items:flex-start;padding:0 36px;position:relative;z-index:1}
 .stage .head .lbl{display:block;margin-bottom:12px}
 .stage h2{font-size:clamp(36px,4.6vw,64px);font-weight:400;letter-spacing:.005em}
@@ -110,7 +110,7 @@ select{width:100%;font:400 17px var(--serif);min-height:48px;padding:0 2px;borde
 @keyframes fadein{from{opacity:0}}
 .card{background:var(--paper);color:var(--ink);border-radius:0;width:min(600px,100%);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 1px 0 var(--hair),0 40px 80px -20px rgba(70,60,45,.25);position:relative;animation:slab .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes slab{from{opacity:0;transform:translateY(14px)}}
-.card::after{content:"催";position:absolute;right:22px;bottom:22px;width:34px;height:34px;display:grid;place-items:center;background:var(--seal);color:var(--paper);font:600 17px var(--serif);border-radius:2px;transform:rotate(-3deg);opacity:.92}
+.card::after{content:"H";position:absolute;right:22px;bottom:22px;width:34px;height:34px;display:grid;place-items:center;background:var(--seal);color:var(--paper);font:600 17px var(--serif);border-radius:2px;transform:rotate(-3deg);opacity:.92}
 .card .top{padding:36px 40px 30px;border-top:3px solid var(--cc,var(--ink))}
 .card .chips{display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:16px}
 .card .chips span{font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
@@ -154,7 +154,7 @@ button.ev:hover .chev{transform:translateX(4px)}
 .go:hover{background:var(--ink);color:var(--paper)}
 /* almanac */
 #cal-view .top{padding-block:56px 60px;border-bottom:1px solid var(--line);position:relative}
-#cal-view .top::after{content:"暦";position:absolute;right:max(4vw,18px);top:56px;font:400 120px/1 var(--serif);color:var(--stone);pointer-events:none}
+#cal-view .top::after{content:"Almanac — N° 02";position:absolute;right:max(4vw,18px);top:56px;writing-mode:vertical-rl;font:500 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;pointer-events:none}
 #cal-view h2{font-size:clamp(56px,8vw,120px);letter-spacing:.04em}
 #cal-view .sub{color:var(--mute);margin:14px 0 26px;max-width:62ch;font-size:14px;position:relative}
 .bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;align-items:end;height:150px;margin-top:34px;border-bottom:1px solid var(--ink)}
@@ -183,6 +183,72 @@ footer .sig b{font:400 22px var(--serif);letter-spacing:.06em}
 @media(max-width:900px){[data-mode] .mv{grid-template-columns:minmax(0,1fr);min-height:0}.side{border-left:0;border-top:1px solid var(--line)}.mapbox{flex:none;aspect-ratio:1.4;min-height:240px}.stage{position:relative;height:auto}.calm{grid-template-columns:minmax(0,1fr);gap:10px}.calm h3{position:static}header .studio{display:none}header .wrap{grid-template-columns:1fr auto}}
 @media(max-width:560px){header h1.brand span.tag{display:none}nav{gap:18px}nav a .jp{display:none}.months{grid-template-columns:repeat(4,minmax(0,1fr))}button.ev{grid-template-columns:62px minmax(0,1fr) auto;gap:12px}.card .top{padding:30px 22px 24px}.card .more{padding:6px 22px 64px}.stage .head{padding:0 18px}.stage::after{display:none}.stage .cats{padding:16px 18px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cats button{flex:none}.side{padding:26px 18px 36px}#cal-view .top::after{font-size:64px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- contrast: sumi ink against plaster ---------- */
+:root{--mute:#6e6a62;--line:#cdc8be;--has:#8fb8b1;--relic:#4f8a83;--seal:#d23c2a;--charcoal:#1f1e1b;--charcoal2:#2a2926;--on-dark:#f1eee7;--on-dark-mute:#a19c92}
+:root{--hair:#b3ada1}
+header{background:var(--charcoal);color:var(--on-dark);border-bottom:0}
+header h1.brand span.tag,header .studio{color:var(--on-dark-mute)}
+nav a{color:var(--on-dark-mute)}
+nav a:hover,nav a[aria-current=page]{color:var(--on-dark)}
+nav a::after{background:var(--seal);height:2px}
+/* the atlas becomes a dark room with plaster continents */
+.stage{background:radial-gradient(120% 90% at 50% 60%,#2d2c28 0%,var(--charcoal) 70%);color:var(--on-dark)}
+.stage::after{color:var(--on-dark-mute)}
+.stage .lbl,.stage p.sub,#back,.unit{color:var(--on-dark-mute)}
+.unit{border-color:#4a4843}
+#back:hover{color:var(--on-dark)}
+.stage .cats button{color:var(--on-dark)}
+.stage .cats button.all{color:var(--on-dark);border-color:var(--seal)}
+.stage .cats button[aria-pressed=false]{color:var(--on-dark-mute)}
+#worldmap{filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+#worldmap .c{fill:#e9e5dc;stroke:var(--charcoal);stroke-width:.6}
+#worldmap .c.has{fill:var(--has)}
+#worldmap .c:hover{fill:var(--seal)}
+[data-mode=country] #worldmap .c:not(.sel){fill:#55534d;opacity:.7}
+#worldmap .c.sel{fill:#f3f0e9;stroke:none}
+#worldmap .rg{fill:#f3f0e9;stroke:#b9b3a6}
+#worldmap .rg.on{fill:#fff}
+#worldmap .rg:hover,#worldmap .rg.on{stroke:var(--seal);stroke-width:1.6}
+#worldmap .rl{stroke:#f3f0e9;fill:#5d5952}
+#worldmap .pin circle{stroke:#fff}
+#worldmap .pin.hot circle{stroke:var(--seal)}
+.zoombtns{background:var(--charcoal2);border-color:#46443f}
+.zoombtns button{color:var(--on-dark)}
+.zoombtns button+button{border-color:#46443f}
+#tip{background:var(--charcoal);color:var(--on-dark);border-color:var(--charcoal)}
+/* stronger accents in the panel */
+.months button[aria-pressed=true]{background:var(--seal);color:#fff}
+.months button[aria-pressed=true] small{color:#fff}
+.months button small{color:var(--seal)}
+select{border-bottom-width:2px}
+.res h3{font-size:34px}
+.dt b{color:var(--ink)}
+button.ev:hover{background:#e4e0d7;box-shadow:inset 3px 0 0 var(--seal)}
+.card .top{border-top-width:6px}
+.card .web{background:var(--seal)}
+.card .web:hover{background:var(--charcoal)}
+.dot{width:8px;height:8px}
+/* almanac: a dark title band, ink bars */
+#cal-view .top{background:var(--charcoal);color:var(--on-dark);border-bottom:0}
+#cal-view .top::after,#cal-view .top .lbl,#cal-view .sub{color:var(--on-dark-mute)}
+#cal-view .top .cats button{color:var(--on-dark)}
+#cal-view .top .cats button.all{border-color:var(--seal)}
+#cal-view .top .cats button[aria-pressed=false]{color:var(--on-dark-mute)}
+#cal-view .yearbar button{color:var(--on-dark-mute)}#cal-view .yearbar button:hover{color:var(--on-dark)}
+.bars{border-color:#57554f}
+.bars i{background:var(--seal);width:3px}
+.bars i.u{background:#6f6b63}
+.bars b{color:var(--on-dark)}
+.bars span{color:var(--on-dark-mute)}
+.bars button:hover i{background:var(--on-dark)}
+.calm{border-top:1px solid var(--ink)}
+.calm h3 .num{color:var(--seal)}
+#map-view .mv{max-width:none}
+/* footer */
+footer{background:var(--charcoal);color:var(--on-dark-mute);border-top:0}
+footer .sig{color:var(--on-dark)}
+footer a,.credits a{color:var(--on-dark-mute)}
 /* ---------- opening montage ---------- */
 #intro{position:fixed;inset:0;z-index:100;background:#0b0b0b;color:#fff;overflow:hidden;cursor:pointer;transition:opacity .7s ease,visibility .7s}
 #intro.gone{opacity:0;visibility:hidden}
@@ -285,9 +351,9 @@ footer .sig b{font:400 22px var(--serif);letter-spacing:.06em}
  <button class="skip" id="skip">Skip intro</button>
 </div>
 <header class="band"><div class="wrap">
- <h1 class="brand"><span class="seal" aria-hidden="true">催</span>Hevnt <span class="tag">Studio for the season</span></h1>
+ <h1 class="brand"><span class="seal" aria-hidden="true">H</span>Hevnt <span class="tag">Studio for the season</span></h1>
  <p class="studio lbl">Objects, rooms and occasions · 2027 · sponsored by Kollections</p>
- <nav aria-label="Views"><a href="#map" id="tab-map"><span class="jp" aria-hidden="true">地図</span>Atlas</a><a href="#calendar" id="tab-cal"><span class="jp" aria-hidden="true">暦</span>Almanac</a></nav>
+ <nav aria-label="Views"><a href="#map" id="tab-map">Atlas</a><a href="#calendar" id="tab-cal">Almanac</a></nav>
 </div></header>
 
 <main>
@@ -316,7 +382,7 @@ footer .sig b{font:400 22px var(--serif);letter-spacing:.06em}
 <section id="cal-view" class="view" hidden>
  <div class="top band"><div class="wrap">
   <div class="yearbar" style="justify-content:flex-start"><h2 id="cal-title">2027</h2><button id="cprev" aria-label="Previous year">‹</button><button id="cnext" aria-label="Next year">›</button></div>
-  <span class="lbl" style="display:block;margin-bottom:14px">Almanac — every occasion, month by month</span><p class="sub">Every event, month by month. In the bars, black counts events with set dates and grey events known only by month. Click a month to jump to it, and any event for its address and costs.</p>
+  <span class="lbl" style="display:block;margin-bottom:14px">Almanac — every occasion, month by month</span><p class="sub">Every event, month by month. In the bars, red counts events with set dates and grey events known only by month. Click a month to jump to it, and any event for its address and costs.</p>
   <div class="cats" id="cats-cal" role="group" aria-label="Categories"></div>
   <div class="bars" id="bars"></div>
  </div></div>
@@ -381,7 +447,7 @@ SC.forEach((s,i)=>add('l-'+s[1],LAY[s[1]](s),s[2],i<nSlow?820:Math.max(380,520-(
   d.className='pl';d.innerHTML=`<img src="${M}${k}.jpg" alt=""><i>${H((SC.find(s=>s[0]===k)||[,,''])[2])}</i>`;
   d.style.cssText=`left:${col*25+2+rnd()*10}%;top:${[2,14,57,69][row]+rnd()*5}%;width:${w}vw;height:${w*(j%3?.72:1.25)}vw;max-height:26vh;animation-delay:${(j*.04).toFixed(2)}s`;
   c.appendChild(d)})}
-add('s-end','<div><div class="seal">催</div><div class="logo dd" aria-label="Hevnt"><span>H</span><span>e</span><span>v</span><span>n</span><span>t</span></div><div class="rule"></div><div class="sp">sponsored by <b>Kollections</b></div></div>','Hevnt',3400);
+add('s-end','<div><div class="seal">H</div><div class="logo dd" aria-label="Hevnt"><span>H</span><span>e</span><span>v</span><span>n</span><span>t</span></div><div class="rule"></div><div class="sp">sponsored by <b>Kollections</b></div></div>','Hevnt',3400);
 
 const scenes=[...intro.querySelectorAll('.sc')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -748,7 +814,7 @@ function renderCal(){
   return `<button data-m="${m}" aria-label="${MONL[m]}: ${p.length} events"><b>${p.length||''}</b><i class="u" style="height:${u/max*75}%"></i><i style="height:${d/max*75}%"></i><span>${MON[m]}</span></button>`}).join('');
  let h=MONL.map((mn,m)=>{const l=list.filter(e=>inMonth(e,y,m));if(!l.length)return '';
   const ne=l.filter(e=>e.kind==='event').length;
-  return `<section class="calm" id="m-${m}"><h3><span class="num">${String(m+1).padStart(2,'0')}</span>${mn}<span class="jm">${['一','二','三','四','五','六','七','八','九','十','十一','十二'][m]}月</span><small>${ne} ${ne===1?'event':'events'}${l.length-ne?` · ${l.length-ne} in season`:''}</small></h3><div>${listHTML(l,y,m,true)}</div></section>`}).join('');
+  return `<section class="calm" id="m-${m}"><h3><span class="num">${String(m+1).padStart(2,'0')}</span>${mn}<small>${ne} ${ne===1?'event':'events'}${l.length-ne?` · ${l.length-ne} in season`:''}</small></h3><div>${listHTML(l,y,m,true)}</div></section>`}).join('');
  const later=list.filter(e=>!e.mk.size);
  if(later.length&&y===ys[ys.length-1])h+=`<section class="calm"><h3>Later<small>No date in the calendar yet</small></h3><div>${later.map(e=>evHTML(e,null,null,true)).join('')}</div></section>`;
  $('#calmonths').innerHTML=h||`<p class="empty">Nothing in ${y} for the categories you picked.</p>`;
