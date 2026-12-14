@@ -245,10 +245,38 @@ button.ev:hover{background:#e4e0d7;box-shadow:inset 3px 0 0 var(--seal)}
 .calm{border-top:1px solid var(--ink)}
 .calm h3 .num{color:var(--seal)}
 #map-view .mv{max-width:none}
+@media(min-width:901px){.stage{height:100vh}}
 /* footer */
 footer{background:var(--charcoal);color:var(--on-dark-mute);border-top:0}
 footer .sig{color:var(--on-dark)}
 footer a,.credits a{color:var(--on-dark-mute)}
+
+/* side panel: one vertical list + month rail */
+.side{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:0;padding:0;align-items:start}
+.feed{padding:34px 18px 60px 34px}
+.sidehead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.sidehead .yr{display:flex;align-items:center;gap:2px}
+.sidehead .yr b{font:400 17px var(--serif);letter-spacing:.1em}
+.sidehead .yr button{border:0;background:none;min-width:36px;min-height:40px;cursor:pointer;font:300 20px var(--serif);color:var(--mute)}
+.sidehead .yr button:disabled{opacity:.25;cursor:default}
+.mo{padding-top:34px;scroll-margin-top:20px}
+.mo h3{display:flex;align-items:baseline;gap:14px;font-size:28px;margin-bottom:10px}
+.mo h3 .num{font:400 15px var(--sans);letter-spacing:.12em;color:var(--seal)}
+.mo.later h3{font-size:20px;color:var(--mute)}
+.rail{position:sticky;top:calc(50vh - 150px);gap:0;display:flex;flex-direction:column;align-items:flex-end;padding:6px 14px 6px 0;margin-top:30px}
+.rail button{all:unset;cursor:pointer;position:relative;width:32px;height:25px;display:flex;align-items:center;justify-content:flex-end}
+.rail button i{display:block;height:2px;width:12px;background:var(--ink);transition:width .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.rail button[disabled]{cursor:default}
+.rail button[disabled] i{background:var(--line);width:8px}
+.rail button:not([disabled]):hover i{width:22px}
+.rail button[aria-current=true] i{width:30px;height:3px;background:var(--seal)}
+.rail button span{position:absolute;right:40px;top:50%;transform:translate(6px,-50%);opacity:0;pointer-events:none;white-space:nowrap;background:var(--charcoal);color:var(--on-dark);font:500 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;transition:opacity .2s,transform .2s}
+.rail button span b{color:var(--seal);font-weight:700;margin-left:4px}
+.rail button:not([disabled]):hover span,.rail button:focus-visible span,.rail button[aria-current=true]:hover span{opacity:1;transform:translate(0,-50%)}
+.rail button:focus-visible{outline:1.5px solid var(--seal);outline-offset:2px}
+.rail:hover button[aria-current=true]:not(:hover) span{opacity:0}
+@media(max-width:900px){.rail{top:20px}}
+@media(max-width:560px){.feed{padding:24px 6px 40px 18px}.side{grid-template-columns:minmax(0,1fr) 40px}}
 /* ---------- opening montage ---------- */
 #intro{position:fixed;inset:0;z-index:100;background:#0b0b0b;color:#fff;overflow:hidden;cursor:pointer;transition:opacity .7s ease,visibility .7s}
 #intro.gone{opacity:0;visibility:hidden}
@@ -369,12 +397,11 @@ footer a,.credits a{color:var(--on-dark-mute)}
    </div>
   </div>
   <aside class="side" id="side" hidden>
-   <div><label class="f" for="country">Country</label><select id="country"></select></div>
-   <div>
-    <div class="yearbar"><button id="yprev" aria-label="Previous year">‹</button><b id="year"></b><button id="ynext" aria-label="Next year">›</button></div>
-    <div class="months" id="months" role="group" aria-label="Month"></div>
+   <div class="feed">
+    <div class="sidehead"><span class="lbl" id="side-lbl"></span><span class="yr"><button id="yprev" aria-label="Previous year">‹</button><b id="year"></b><button id="ynext" aria-label="Next year">›</button></span></div>
+    <div class="res" id="results" aria-live="polite"></div>
    </div>
-   <div class="res" id="results" aria-live="polite"></div>
+   <nav class="rail" id="months" aria-label="Jump to month"></nav>
   </aside>
  </div>
 </section>
@@ -555,6 +582,7 @@ function dateBlock(e,y,m){
   return `<div class="dt"><span>${WD[e.s.getDay()]}</span><b>${e.s.getDate()}</b><span>${MON[e.s.getMonth()]}${+e.e!==+e.s?` – ${e.e.getDate()} ${MON[e.e.getMonth()]}`:''}</span></div>`;
  }
  if(e.endsOn){const d=pd(e.endsOn);return `<div class="dt soft"><b>${esc(e.dateText.split(';')[0])}</b><span>ends ${d.getDate()} ${MON[d.getMonth()]}</span></div>`}
+ if(m!=null&&(e.dateText===MONL[m]||e.dateText===MON[m]))return `<div class="dt soft"><b>Day</b><span>to come</span></div>`;
  return `<div class="dt soft"><b>${esc(e.dateText||'Date TBD')}</b></div>`;
 }
 function rangeText(e){
@@ -618,25 +646,25 @@ const inC=e=>e.mapId===st.cid;
 const featName=id=>{const f=feats.find(x=>String(x.id)===id);return f?f.properties.name:''};
 const cname=id=>allHosts().get(id)||featName(id);
 function buildCountry(){
- const sel=$('#country');
- sel.innerHTML=`<option value="">Pick a country…</option>`+[...allHosts()].sort((a,b)=>a[1].localeCompare(b[1])).map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join('');
- sel.addEventListener('change',()=>sel.value?openCountry(sel.value):closeCountry());
  $('#yprev').addEventListener('click',()=>{st.year--;renderSide();drawPins();reframe()});
  $('#ynext').addEventListener('click',()=>{st.year++;renderSide();drawPins();reframe()});
  $('#back').addEventListener('click',goBack);
  $('#results').addEventListener('click',e=>{
-  const j=e.target.closest('#jump');if(j){st.year=+j.dataset.y;st.month=+j.dataset.m;renderSide();drawPins();reframe()}});
- $('#months').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.month=+b.dataset.m;renderSide();drawPins();reframe()});
+  const j=e.target.closest('#jump');if(j){st.year=+j.dataset.y;renderSide();drawPins();reframe()}});
+ /* the month rail: click scrolls the list to that month; the map follows */
+ $('#months').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const m=+b.dataset.m;
+  setMonth(m);reframe();const sec=document.getElementById('mo-'+m);if(sec)sec.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+ let spyQ=false;addEventListener('scroll',()=>{if(spyQ||!st.cid||$('#map-view').hidden)return;spyQ=true;requestAnimationFrame(()=>{spyQ=false;spy()})},{passive:true});
  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#card-wrap').hidden){closeCard();return}if(st.cid&&!$('#map-view').hidden)goBack()});
 }
 function openCountry(id){
- st.cid=id;st.city=null;$('#country').value=allHosts().has(id)?id:'';
+ st.cid=id;st.city=null;
  const ks=[...new Set(E.filter(e=>inC(e)&&catOK(e)).flatMap(e=>[...e.mk]))].sort();
  if(ks.length&&!ks.includes(mk(st.year,st.month))){const now=mk(today.getFullYear(),today.getMonth());const k=ks.find(k=>k>=now)||ks[ks.length-1];st.year=+k.slice(0,4);st.month=+k.slice(5)-1}
  st.region=null;setMode();renderSide();zoomTo(targetFor(id),true);
  loadAdmin(id).then(()=>{if(st.cid===id){renderSide();drawMap()}});
 }
-function closeCountry(){st.cid=null;st.city=null;st.region=null;$('#country').value='';setMode();zoomTo(d3.zoomIdentity,true)}
+function closeCountry(){st.cid=null;st.city=null;st.region=null;setMode();zoomTo(d3.zoomIdentity,true)}
 function setMode(){
  const c=!!st.cid;
  $('#map-view').dataset.mode=c?'country':'world';
@@ -647,26 +675,36 @@ function setMode(){
  $('#back').textContent=r?`← ${cname(st.cid)}`:'← World';
  $('#unit').hidden=!u||!!r;if(u)$('#unit').textContent=u.desc;
  $('#map-sub').textContent=r?`${u?.unit||'Region'} in ${cname(st.cid)}. Pins mark each event's venue: click one for the details.`
-  :c?(!allHosts().has(st.cid)?'Nothing in the calendar here yet.':u?.map?`Darker means more events in the month you pick. Click a ${unit} to zoom in.`:'Pins mark each event\'s venue: click one for the details.')
+  :c?(!allHosts().has(st.cid)?'Nothing in the calendar here yet.':u?.map?`Darker means more events in the month you're reading. Click a ${unit} to zoom in.`:'Pins mark each event\'s venue: click one for the details.')
   :'Shaded countries host events. Click one to zoom in.';
  drawMap();
 }
+/* first month an event falls in, within the year shown */
+const firstM=(e,y)=>{const k=[...e.mk].filter(k=>+k.slice(0,4)===y).sort()[0];return k?+k.slice(5)-1:null};
+function setMonth(m){if(m==null||m===st.month)return;st.month=m;paintRail();drawPins()}
+function paintRail(){document.querySelectorAll('#months button').forEach(b=>b.setAttribute('aria-current',+b.dataset.m===st.month?'true':'false'))}
+function spy(){const secs=[...document.querySelectorAll('#results .mo')];if(!secs.length)return;
+ const line=innerHeight*.35;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=line)cur=s;else break}
+ setMonth(+cur.dataset.m)}
 function renderSide(){
  if(!st.cid)return;
- const ys=years();
- $('#year').textContent=st.year;$('#yprev').disabled=st.year<=ys[0];$('#ynext').disabled=st.year>=ys[ys.length-1];
+ const ys=years(),y=st.year;
+ $('#year').textContent=y;$('#yprev').disabled=y<=ys[0];$('#ynext').disabled=y>=ys[ys.length-1];
+ const where=st.region||cname(st.cid);
+ $('#side-lbl').textContent=`The year in ${where}`;
  const mine=E.filter(e=>inC(e)&&catOK(e)&&(!st.region||e.region===st.region));
- $('#months').innerHTML=MON.map((m,i)=>{const n=mine.filter(e=>inMonth(e,st.year,i)).length;
-  return `<button data-m="${i}" aria-pressed="${i===st.month}" aria-label="${MONL[i]}, ${n} entries">${m}${n?`<small>${n}</small>`:''}</button>`}).join('');
- const list=mine.filter(e=>inMonth(e,st.year,st.month));
+ const by=MON.map(()=>[]);for(const e of mine){const m=firstM(e,y);if(m!=null)by[m].push(e)}
  const later=mine.filter(e=>!e.mk.size);
- let h=`<h3>${MONL[st.month]} ${st.year}</h3>`;
- const ne=list.filter(e=>e.kind==='event').length,ns=list.length-ne;
- if(list.length)h+=`<p class="count">${ne} ${ne===1?'event':'events'}${ns?`, ${ns} ${ns===1?'place':'places'} in season`:''}</p>`+listHTML(list,st.year,st.month,false);
- else{
-  const ks=[...new Set(mine.flatMap(e=>[...e.mk]))].sort();const nk=ks.find(k=>k>mk(st.year,st.month))||ks[0];
-  h+=`<div class="empty">Nothing on in ${esc(st.region||cname(st.cid))} this month${st.cats.size<CATS.length?' in the categories you picked':''}.`+(nk?`<br><button class="go" id="jump" data-y="${nk.slice(0,4)}" data-m="${+nk.slice(5)-1}">Go to ${MONL[+nk.slice(5)-1]} ${nk.slice(0,4)}</button>`:'')+`</div>`}
- if(later.length)h+=`<div class="grp">No date this year</div>`+later.map(e=>evHTML(e)).join('');
+ const order=l=>{const ev=l.filter(e=>e.kind==='event'),se=l.filter(e=>e.kind==='season');
+  return [...ev.filter(e=>e.s).sort((a,b)=>a.s-b.s),...ev.filter(e=>!e.s).sort((a,b)=>a.name.localeCompare(b.name)),...se.sort((a,b)=>a.name.localeCompare(b.name))]};
+ const firstHas=by.findIndex(l=>l.length);
+ if(firstHas>=0&&!by[st.month]?.length){st.month=firstHas;drawPins()}
+ $('#months').innerHTML=MON.map((m,i)=>{const n=by[i].length;
+  return `<button data-m="${i}" ${n?'':'disabled'} aria-current="${i===st.month}" aria-label="${MONL[i]}${n?`, ${n} ${n===1?'entry':'entries'}`:', nothing'}"><span>${m}${n?` <b>${n}</b>`:''}</span><i></i></button>`}).join('');
+ let h=by.map((l,m)=>l.length?`<section class="mo" id="mo-${m}" data-m="${m}"><h3><span class="num">${String(m+1).padStart(2,'0')}</span>${MONL[m]}</h3>${order(l).map(e=>evHTML(e,y,m,false)).join('')}</section>`:'').join('');
+ if(!h){const ny=ys.find(v=>v!==y&&mine.some(e=>firstM(e,v)!=null));
+  h=`<div class="empty">Nothing in ${esc(where)} in ${y}${st.cats.size<CATS.length?' for the categories you picked':''}.`+(ny?`<br><button class="go" id="jump" data-y="${ny}">Go to ${ny}</button>`:'')+`</div>`}
+ if(later.length)h+=`<section class="mo later"><h3>Date to come</h3>${later.map(e=>evHTML(e)).join('')}</section>`;
  $('#results').innerHTML=h;
 }
 
