@@ -162,6 +162,13 @@ def build():
             status="reported" if "paris" in f["id"] else "official",
             dateText=""))
     out = [{k: v for k, v in e.items() if v not in (None, "", [])} for e in out]
+    # editorial extras: a short description and a credited photo per event
+    desc = json.loads((ROOT / "sources" / "event-descriptions.json").read_text(encoding="utf-8"))
+    pf = ROOT / "sources" / "event-photos.json"
+    photos = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else {}
+    for e in out:
+        if e["id"] in desc: e["desc"] = desc[e["id"]]
+        if e["id"] in photos: e["photo"] = photos[e["id"]]
     OUT.write_text("[\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in out) + "\n]\n", encoding="utf-8")
     print(len(out), "entries ->", OUT)
     for e in out:

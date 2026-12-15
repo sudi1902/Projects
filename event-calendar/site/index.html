@@ -29,7 +29,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 .jp{font-family:var(--serif);letter-spacing:.3em;color:var(--mute)}
 /* header */
 header{border-bottom:1px solid var(--line)}
-header .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding-block:18px}
+header .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;padding-block:18px}
 header h1.brand{display:flex;align-items:center;gap:14px;font:400 28px/1 var(--serif);letter-spacing:.04em}
 header h1.brand .seal{width:30px;height:30px;background:var(--seal);color:#f6f5f1;display:grid;place-items:center;font:600 15px/1 var(--serif);letter-spacing:0;border-radius:2px;transform:rotate(-2deg)}
 header h1.brand span.tag{font:500 10.5px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
@@ -277,6 +277,17 @@ footer a,.credits a{color:var(--on-dark-mute)}
 .rail:hover button[aria-current=true]:not(:hover) span{opacity:0}
 @media(max-width:900px){.rail{top:20px}}
 @media(max-width:560px){.feed{padding:24px 6px 40px 18px}.side{grid-template-columns:minmax(0,1fr) 40px}}
+
+/* card photo + description */
+.card .cph{margin:0;position:relative;aspect-ratio:16/9;background:var(--stone);overflow:hidden}
+.card .cph img{width:100%;height:100%;object-fit:cover;display:block;animation:phin .7s ease both}
+@keyframes phin{from{opacity:0;transform:scale(1.04)}}
+.card .cph figcaption{position:absolute;right:0;bottom:0;max-width:80%;background:rgba(28,28,26,.62);color:#e9e5dc;font:500 9.5px/1.3 var(--sans);letter-spacing:.04em;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .cph figcaption a{color:inherit}
+.card .top.has-ph{border-top:0;box-shadow:inset 0 4px 0 var(--cc)}
+.card .desc{font:400 16px/1.65 var(--serif);margin:18px 0 0;max-width:52ch}
+.card #card-x{z-index:2}
+.card .cph+.top~#card-x,.card:has(.cph) #card-x{background:rgba(28,28,26,.55);color:#f1eee7;border-radius:50%}
 /* ---------- opening montage ---------- */
 #intro{position:fixed;inset:0;z-index:100;background:#0b0b0b;color:#fff;overflow:hidden;cursor:pointer;transition:opacity .45s ease,visibility .45s}
 #intro.gone{opacity:0;visibility:hidden}
@@ -381,8 +392,7 @@ footer a,.credits a{color:var(--on-dark-mute)}
  <button class="skip" id="skip">Skip intro</button>
 </div>
 <header class="band"><div class="wrap">
- <h1 class="brand"><span class="seal" aria-hidden="true">H</span>Hevnt <span class="tag">Studio for the season</span></h1>
- <p class="studio lbl">Objects, rooms and occasions · 2027 · sponsored by Kollections</p>
+ <h1 class="brand"><span class="seal" aria-hidden="true">H</span>Hevnt</h1>
  <nav aria-label="Views"><a href="#map" id="tab-map">Atlas</a><a href="#calendar" id="tab-cal">Almanac</a></nav>
 </div></header>
 
@@ -606,12 +616,15 @@ function openCard(id){
  const when=e.kind==='season'?`In season: ${e.dateText}`:rangeText(e);
  const kv=[e.admission&&['Admission',money(e.admission)],e.trip&&['Trip from Austin',money(e.trip)],e.tz&&['Local time',e.tz]].filter(Boolean);
  const sched=e.days?`<table class="sched"><tbody>${e.days.map(d=>{const t=pd(d.date);return `<tr><td>${WD[t.getDay()]} ${t.getDate()} ${MON[t.getMonth()]}</td><td><span class="tag ${esc(d.type)}">${d.type==='public'?'Public':'Preview'}</span></td><td>${esc(d.hours)} <span class="st ${esc(d.status)}">${esc(ST[d.status]||'')}</span></td></tr>`}).join('')}</tbody></table>`:'';
+ const ph=e.photo;
  $('#card').innerHTML=`<button id="card-x" aria-label="Close">✕</button>
- <div class="top" style="--cc:var(${CC[e.cats[0]]})">
+ ${ph?`<figure class="cph"><img src="${esc(ph.src)}" alt="${esc(e.name)}"><figcaption>Photo: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.credit||'Wikimedia Commons')}</a>, ${esc(ph.license)}</figcaption></figure>`:''}
+ <div class="top${ph?' has-ph':''}" style="--cc:var(${CC[e.cats[0]]})">
   <div class="chips">${e.cats.map(c=>`<span><i class="dot" style="--cc:var(${CC[c]})"></i>${esc(c)}</span>`).join('')}</div>
   <h2 id="card-name">${esc(e.name)}</h2>
   <div class="when">${esc(when)}${e.kind==='event'?` <span class="st ${esc(e.status)}">${esc(ST[e.status]||'')}</span>`:''}</div>
   <div class="where">${esc(placeOf(e,true))}</div>
+  ${e.desc?`<p class="desc">${esc(e.desc)}</p>`:''}
   ${e.url?`<a class="web" href="${esc(e.url)}" target="_blank" rel="noopener">${e.kind==='season'?'Visitor information':'Event website'} ↗</a><div class="where" style="font-size:13px;margin-top:6px">${esc(e.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</div>`:'<div class="where">No website listed</div>'}
  </div>
  <div class="more"><p><b>Address</b><br>${esc(e.address||'To be announced')}</p>${kv.length?`<div class="kv">${kv.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}${sched}${e.notes?`<p>${esc(e.notes)}</p>`:''}</div>`;
