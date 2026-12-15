@@ -115,7 +115,7 @@
  },
  "the-masters": {
   "src": "img/m/masters.jpg",
-  "credit": "No machine-readable author provided. Mbrooks assumed (based on copyright claims)",
+  "credit": "Mbrooks",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Augusta_National_Golf_Club,_Hole_10_(Camellia)_-_cropped.jpg"
  },
@@ -166,5 +166,143 @@
   "credit": "RawWriter",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Temple_du_Burning_Man_2016.jpg"
+ },
+ "monterey-car-week": {
+  "src": "img/ev/monterey-car-week.jpg",
+  "credit": "Classicsworkshop",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1921_Kissel_6-45_Gold_Bug_Speedster_-_Best_in_Class_-_2018_Pebble_Beach_Concours_d%27Elegance.jpg"
+ },
+ "goodwood-revival": {
+  "src": "img/ev/goodwood-revival.jpg",
+  "credit": "Matthew Lamb",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MDL_4499_(cropped).jpg"
+ },
+ "the-i-c-e-st-moritz": {
+  "src": "img/ev/the-i-c-e-st-moritz.jpg",
+  "credit": "Snowdog",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:St._Moritzersee_2006.jpg"
+ },
+ "indian-wells-open": {
+  "src": "img/ev/indian-wells-open.jpg",
+  "credit": "Vision360media",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Indian_Wells_Tennis_Garden_2023_(cropped).jpg"
+ },
+ "miami-open": {
+  "src": "img/ev/miami-open.jpg",
+  "credit": "elisfkc2",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hard_Rock_Stadium_for_Super_Bowl_LIV_(49606710103).jpg"
+ },
+ "monte-carlo-masters": {
+  "src": "img/ev/monte-carlo-masters.jpg",
+  "credit": "Domaina",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Terrains_Monte-Carlo_Rolex_Masters_1000.JPG"
+ },
+ "french-open": {
+  "src": "img/ev/french-open.jpg",
+  "credit": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_Court_Philippe-Chatrier.jpg"
+ },
+ "us-open-tennis": {
+  "src": "img/ev/us-open-tennis.jpg",
+  "credit": "Carine06 from UK",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arthur_Ashe_Stadium_with_the_roof_closed_(32938595438).jpg"
+ },
+ "us-open-golf": {
+  "src": "img/ev/us-open-golf.jpg",
+  "credit": "Metallion",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pebble_Beach_Golf_Links,_hole_7.jpg"
+ },
+ "the-open-championship": {
+  "src": "img/ev/the-open-championship.jpg",
+  "credit": "Gordon Hatton",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swilken_Bridge,_Old_Course_geograph-6310525-by-Gordon-Hatton.jpg"
+ },
+ "super-bowl-lxi": {
+  "src": "img/ev/super-bowl-lxi.jpg",
+  "credit": "Troutfarm27",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SoFi_Stadium_2023.jpg"
+ },
+ "nba-all-star-weekend": {
+  "src": "img/ev/nba-all-star-weekend.jpg",
+  "credit": "Erik Drost",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:NBA_All-Star_Game_2022_Cleveland_(51916996635).jpg"
+ },
+ "uefa-champions-league-final": {
+  "src": "img/ev/uefa-champions-league-final.jpg",
+  "credit": "Elwin594",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Atleti_vs_Villarreal_-_September_2025.jpg"
+ },
+ "fifa-world-cup-men": {
+  "src": "img/ev/fifa-world-cup-men.jpg",
+  "credit": "Djuradj Vujcic",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg"
+ },
+ "frieze-new-york": {
+  "src": "img/ev/frieze-new-york.jpg",
+  "credit": "Ajay Suresh from New York, NY, USA",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Shed_-_Complete_(48206488176).jpg"
+ },
+ "hamptons-classic-horse-show": {
+  "src": "img/ev/hamptons-classic-horse-show.jpg",
+  "credit": "Wikimedia Commons",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Hampton-classic1.jpg"
+ },
+ "milken-global-conference": {
+  "src": "img/ev/milken-global-conference.jpg",
+  "credit": "Minnaert",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:BeverlyHilton03.jpg"
+ },
+ "allen-company-sun-valley-conference": {
+  "src": "img/ev/allen-company-sun-valley-conference.jpg",
+  "credit": "Greg L. Wright - SnapJag",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baldmountainid.jpg"
+ },
+ "nantucket": {
+  "src": "img/ev/nantucket.jpg",
+  "credit": "The original uploader was Bobak at English Wikipedia.",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Nantucket-08-2004.jpg"
+ },
+ "british-grand-prix": {
+  "src": "img/ev/british-grand-prix.jpg",
+  "credit": "Flickr user",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2018_FIA_Formula_2_Championship,_Silverstone_Circuit_(29870831308).jpg"
+ },
+ "miami-grand-prix": {
+  "src": "img/ev/miami-grand-prix.jpg",
+  "credit": "USACJack",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Start_of_the_Porsche_Sprint_Challenge_North_America_at_the_F1_Miami_GP_-_2022.jpg"
+ },
+ "united-states-grand-prix": {
+  "src": "img/ev/united-states-grand-prix.jpg",
+  "credit": "Zach Catanzareti Photo",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Circuit_of_the_americas_cota_(52781066233).jpg"
+ },
+ "singapore-grand-prix": {
+  "src": "img/ev/singapore-grand-prix.jpg",
+  "credit": "Ong Chi Hang",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_Night_View_-_panoramio.jpg"
  }
 }
